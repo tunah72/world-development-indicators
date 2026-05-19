@@ -36,18 +36,18 @@
 |---|---|
 | `notebooks/WDI_EDA.ipynb` | Pipeline EDA 9 sections + build dataset CO₂/Energy/Economy cho Tableau |
 | `data/processed/WDI_Cleaned_Final.csv` | Long format, 1.313.977 dòng, 354 indicators, 190 quốc gia |
-| `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv` | **File chính cho Tableau**: 4.263 dòng × 22 cột |
+| `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv` | **File chính cho Tableau**: 4.263 dòng × 23 cột |
 | `figures/` | 12 figure PNG từ EDA |
 
-**Cấu trúc `WDI_CO2_Energy_Economy_2000_2020.csv` (22 cột):**
+**Cấu trúc `WDI_CO2_Energy_Economy_2000_2020.csv` (23 cột):**
 
 | Nhóm | Cột |
 |---|---|
 | Metadata + Tableau control (10) | `entity_code`, `entity_name`, `entity_level`, `aggregate_type`, `year`, `is_country`, `is_wb_aggregate`, `map_eligible`, `region`, `income_group` |
-| Indicator (8) | `co2_total_mt`, `co2_per_capita`, `renewable_share`, `renewable_elec`, `elec_per_capita`, `gdp_per_capita`, `gdp_growth`, `population` |
+| Indicator (9) | `co2_total_mt`, `co2_per_capita`, `carbon_intensity_gdp`, `renewable_share`, `renewable_elec`, `elec_per_capita`, `gdp_per_capita`, `gdp_growth`, `population` |
 | Phái sinh (4) | `co2_pc_index_2000`, `gdp_pc_index_2000`, `co2_total_index_2000`, `co2_share_world` |
 
-> **2 indicators không có trong dataset:** `EN.ATM.CO2E.KT` (MT1) → dùng `co2_total_mt`. `EN.ATM.CO2E.PP.GD` (MT3) → tính Calculated Field: `[co2_per_capita] * 1000 / [gdp_per_capita]`.
+> Carbon intensity dùng indicator thật trong WDI: `EN.GHG.CO2.RT.GDP.KD` → `carbon_intensity_gdp`. Không cần tự tạo field xấp xỉ từ CO₂/người và GDP/người.
 
 ### Đặc điểm NaN trong dataset (đã kiểm tra — giữ nguyên, không xử lý)
 
@@ -235,15 +235,10 @@ Chart trọng tâm của từng dashboard: Map (`CO2_Emissions`, `CO2_Per_Capita
 2. Trong data, nhóm quốc gia nào quan sát được cả GDP tăng lẫn CO₂ tổng giảm trong giai đoạn 2000–2020?
 3. Tốc độ thay đổi carbon intensity có khác nhau giữa các khu vực địa lý không?
 
-**Indicators:** `co2_total_mt`, `co2_per_capita`, `gdp_growth`, `gdp_per_capita`, `gdp_pc_index_2000`, `co2_total_index_2000` + **2 Calculated Fields trong Tableau:**
+**Indicators:** `co2_total_mt`, `co2_per_capita`, `carbon_intensity_gdp`, `gdp_growth`, `gdp_per_capita`, `gdp_pc_index_2000`, `co2_total_index_2000` + **1 Calculated Field trong Tableau:**
 
 ```
-// 1. Carbon intensity xấp xỉ (không phải chỉ số chính thức EN.ATM.CO2E.PP.GD)
-//    Dùng GDP per capita current USD, không phải PPP
-carbon_intensity_approx = [co2_per_capita] * 1000 / [gdp_per_capita]
-// Đơn vị: kg CO₂ / USD GDP per capita (current USD)
-
-// 2. % thay đổi CO₂ tổng giai đoạn 2000–2020 (dùng cho scatter CQ2)
+// % thay đổi CO₂ tổng giai đoạn 2000–2020 (dùng cho scatter CQ2)
 co2_total_pct_change =
   (SUM(IF [year]=2020 THEN [co2_total_mt] END)
    - SUM(IF [year]=2000 THEN [co2_total_mt] END))
@@ -254,10 +249,10 @@ co2_total_pct_change =
 
 | # | Loại | Mô tả |
 |---|---|---|
-| 1 | Line chart | Carbon intensity (approx) theo Income Group 2000–2020 |
+| 1 | Line chart | `carbon_intensity_gdp` theo Income Group 2000–2020 |
 | 2 | Scatter plot | % thay đổi GDP per capita 2000→2020 (X) vs % thay đổi CO₂ tổng 2000→2020 (Y) theo quốc gia — dùng `co2_total_pct_change` và `gdp_pc_index_2000` |
-| 3 | Heatmap | Carbon intensity (approx) theo quốc gia × năm |
-| 4 | Bar chart | % thay đổi carbon intensity 2000→2020 theo khu vực |
+| 3 | Heatmap | `carbon_intensity_gdp` theo quốc gia × năm |
+| 4 | Bar chart | % thay đổi `carbon_intensity_gdp` 2000→2020 theo khu vực |
 | 5 | Dual-axis chart | `co2_total_index_2000` và `gdp_pc_index_2000` theo khu vực (base 2000 = 100) |
 
 ---
@@ -303,7 +298,7 @@ non_renewable_share = 100 - [renewable_share]
 | D2 | 1 Dashboard cá nhân | Tên theo nội dung: `CO2_Emissions` / `CO2_Per_Capita` / `Carbon_Intensity` / `Renewable_Energy` — có filter + tooltip tùy chỉnh + action điều hướng |
 | D3 | Phần báo cáo (4–6 trang) | Phát biểu MT → Giải thích indicator (bảng tên, đơn vị, % missing) → Ảnh biểu đồ → Nhận xét data-driven → Trả lời 3 câu hỏi nghiên cứu |
 
-> Không tạo file `indicators_<tên>.csv` riêng lẻ. Toàn bộ 8 indicators trong `WDI_CO2_Energy_Economy_2000_2020.csv` đã được chọn lọc từ EDA — mỗi MT dùng tập con khác nhau của cùng 1 dataset. Bảng giải thích indicator đặt trực tiếp trong phần báo cáo cá nhân (D3).
+> Không tạo file `indicators_<tên>.csv` riêng lẻ. Toàn bộ 9 indicators trong `WDI_CO2_Energy_Economy_2000_2020.csv` đã được chọn lọc từ EDA — mỗi MT dùng tập con khác nhau của cùng 1 dataset. Bảng giải thích indicator đặt trực tiếp trong phần báo cáo cá nhân (D3).
 
 ---
 
@@ -313,7 +308,7 @@ non_renewable_share = 100 - [renewable_share]
 
 ```
 WDI_Dashboard.twbx
-│   Data source: WDI_CO2_Energy_Economy_2000_2020.csv (4.263 dòng × 22 cột)
+│   Data source: WDI_CO2_Energy_Economy_2000_2020.csv (4.263 dòng × 23 cột)
 │
 ├── 24 Worksheets
 │   ├── [MT1 — Tuấn Anh]
@@ -463,14 +458,14 @@ Action: Click Income Group trên Line → highlight quốc gia trên Map
 ```
 ┌─────────────────────────────────┬──────────────────────────────┐
 │ [55%] DucPhuc_01                │ [45%] DucPhuc_05             │
-│ Line — carbon_intensity_approx  │ Dual-axis —                  │
+│ Line — carbon_intensity_gdp     │ Dual-axis —                  │
 │ theo Income Group 2000–2020     │ co2_total_index_2000         │
 │ Trả lời CQ1: trend theo nhóm    │ + gdp_pc_index_2000 (base=100) │
 │ Filter: Income Group, Year      │ Trả lời CQ2: decoupling tổng │
 │                                 │ Filter: Region               │
 ├─────────────────────────────────┴──────────────────────────────┤
 │                 [TRỌNG TÂM — 40% chiều cao]                     │
-│         DucPhuc_03 — Heatmap carbon_intensity_approx           │
+│         DucPhuc_03 — Heatmap carbon_intensity_gdp              │
 │         country × year — phát hiện pattern theo khu vực        │
 ├─────────────────────────────────┬──────────────────────────────┤
 │ [50%] DucPhuc_02                │ [50%] DucPhuc_04             │
@@ -565,7 +560,7 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 **Nhóm chung:**
 - [x] Pipeline dữ liệu: `notebooks/WDI_EDA.ipynb` (9 sections, chạy không lỗi)
 - [x] `data/processed/WDI_Cleaned_Final.csv` — 1.313.977 dòng, 354 indicators
-- [x] `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv` — 4.263 dòng × 22 cột
+- [x] `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv` — 4.263 dòng × 23 cột
 - [x] `figures/` — 12 PNG từ EDA
 
 **Tuấn Anh:**
@@ -596,8 +591,8 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 - [ ] Worksheet `XuanTri_02_GDP_vs_CO2_Scatter`: Scatter plot GDP vs CO₂ per capita
 
 **Đức Phúc:**
-- [ ] Tạo 3 Calculated Fields: `carbon_intensity_approx`, `co2_total_index_2000`, `co2_total_pct_change` (công thức trong Section 3 — MT3)
-- [ ] Worksheet `DucPhuc_01_CarbonIntensity_Trend`: Line chart `carbon_intensity_approx` theo Income Group
+- [ ] Tạo Calculated Field: `co2_total_pct_change` (công thức trong Section 3 — MT3). `carbon_intensity_gdp` và `co2_total_index_2000` đã có sẵn trong dataset.
+- [ ] Worksheet `DucPhuc_01_CarbonIntensity_Trend`: Line chart `carbon_intensity_gdp` theo Income Group
 - [ ] Worksheet `DucPhuc_02_GDP_CO2_Scatter`: Scatter — % thay đổi GDP per capita (X) vs % thay đổi CO₂ tổng (Y) 2000→2020 theo quốc gia (dùng `co2_total_pct_change`)
 
 **Trung Kiên:**
@@ -625,12 +620,12 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 - [ ] Worksheet `KPI_CO2_PerCapita`: KPI widget "CO₂ per capita HIC vs LIC 2020" cho Overview
 
 **Đức Phúc:**
-- [ ] Tạo 2 Calculated Fields trong Tableau: `carbon_intensity_approx`, `co2_total_pct_change` (công thức trong Section 3 — MT3). `co2_total_index_2000` đã có sẵn trong dataset.
-- [ ] Worksheet `DucPhuc_03_CarbonIntensity_Heatmap`: Heatmap `carbon_intensity_approx` country × year
-- [ ] Worksheet `DucPhuc_04_Region_DeltaIntensity_Bar`: Bar chart % thay đổi `carbon_intensity_approx` theo khu vực
+- [ ] Tạo Calculated Field trong Tableau: `co2_total_pct_change` (công thức trong Section 3 — MT3).
+- [ ] Worksheet `DucPhuc_03_CarbonIntensity_Heatmap`: Heatmap `carbon_intensity_gdp` country × year
+- [ ] Worksheet `DucPhuc_04_Region_DeltaIntensity_Bar`: Bar chart % thay đổi `carbon_intensity_gdp` theo khu vực
 - [ ] Worksheet `DucPhuc_05_Index_DualAxis`: Dual-axis `co2_total_index_2000` + `gdp_pc_index_2000`
 - [ ] Kiểm tra: trục Y dual-axis có nhãn và đơn vị riêng biệt
-- [ ] Worksheet `KPI_Carbon_Intensity`: KPI widget "% thay đổi `carbon_intensity_approx` 2000→2020" cho Overview
+- [ ] Worksheet `KPI_Carbon_Intensity`: KPI widget "% thay đổi `carbon_intensity_gdp` 2000→2020" cho Overview
 
 **Trung Kiên:**
 - [ ] Worksheet `TrungKien_03_ElecPC_vs_Renewable_Scatter`: Scatter tiêu thụ điện vs renewable
@@ -655,7 +650,7 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 
 **Đức Phúc:**
 - [ ] `Carbon_Intensity`: 5 worksheet MT3, filter Region + Year
-- [ ] Tooltip trên Heatmap: Country + Year + carbon_intensity_approx (kg CO₂ / USD hiện hành)
+- [ ] Tooltip trên Heatmap: Country + Year + `carbon_intensity_gdp` (kg CO₂e / 2021 constant US$ GDP)
 - [ ] Action: Filter từ Bar chart → Heatmap cập nhật theo khu vực được chọn
 - [ ] Hoàn thiện `KPI_Carbon_Intensity`, gửi worksheet cho Trung Kiên tích hợp vào Overview
 
@@ -701,7 +696,7 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 | 0:30–1:30 | Kết nối dữ liệu: Connect → Text File → kiểm tra kiểu cột, gán Geographic Role |
 | 1:30–2:30 | Tạo worksheet cơ bản: kéo thả dimension/measure, thêm filter, đổi kiểu biểu đồ |
 | 2:30–3:30 | Dùng filter Income Group + Year trên Dashboard, click action điều hướng giữa các tab |
-| 3:30–4:30 | Demo tooltip tùy chỉnh và Calculated Field `carbon_intensity_approx` |
+| 3:30–4:30 | Demo tooltip tùy chỉnh và Calculated Field `co2_total_pct_change` |
 | 4:30–5:00 | Xuất workbook `.twbx` (Packaged Workbook) |
 
 

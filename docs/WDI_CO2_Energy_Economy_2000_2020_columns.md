@@ -2,7 +2,7 @@
 
 **File:** `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv`  
 **Mục đích:** Dataset chính để trực quan hóa bằng Tableau cho bài toán CO2, năng lượng tái tạo và kinh tế giai đoạn 2000-2020.  
-**Shape:** 4.263 dòng x 22 cột  
+**Shape:** 4.263 dòng x 23 cột  
 **Đơn vị dòng:** 1 entity x 1 year
 
 ---
@@ -73,6 +73,7 @@ WB Aggregate được giữ trực tiếp từ WDI, không tự tính lại từ
 |---|---|---|---|
 | `co2_total_mt` | `EN.GHG.CO2.MT.CE.AR5` | Mt CO2eq | MT1, MT3 |
 | `co2_per_capita` | `EN.GHG.CO2.PC.CE.AR5` | tấn CO2eq/người | MT1, MT2, MT3 |
+| `carbon_intensity_gdp` | `EN.GHG.CO2.RT.GDP.KD` | kg CO2e per 2021 constant US$ GDP | MT3 |
 | `renewable_share` | `EG.FEC.RNEW.ZS` | % final energy consumption | MT4 |
 | `renewable_elec` | `EG.ELC.RNEW.ZS` | % electricity output | MT4 |
 | `elec_per_capita` | `EG.USE.ELEC.KH.PC` | kWh/người | MT4 |
@@ -141,6 +142,7 @@ Các NaN indicator được giữ nguyên, không nội suy:
 |---|---|
 | `co2_total_mt` | 4 country thiếu toàn bộ chuỗi |
 | `co2_per_capita` | Cascade từ `co2_total_mt` |
+| `carbon_intensity_gdp` | Missing thấp; là indicator thật trong WDI cho carbon intensity |
 | `elec_per_capita` | Missing cao do IEA không thu thập ở một số đảo quốc/LDC |
 | `income_group` | Thiếu ở một số country theo metadata WDI; không thiếu ở 4 Income Group aggregate |
 
@@ -151,7 +153,7 @@ Các NaN indicator được giữ nguyên, không nội suy:
 Dataset đạt yêu cầu khi:
 
 ```text
-shape = 4.263 rows x 22 columns
+shape = 4.263 rows x 23 columns
 entity_code = 203
 Country = 190
 World = 1

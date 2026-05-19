@@ -179,7 +179,7 @@ Kịch bản đã chọn cân bằng giữa chất lượng và phạm vi phân 
 |---|---|
 | Đường dẫn | `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv` |
 | Định dạng | Wide format (1 dòng = 1 entity × 1 năm) |
-| Shape | 4,263 dòng × 22 cột |
+| Shape | 4,263 dòng × 23 cột |
 | Giai đoạn | 2000–2020 (21 năm) |
 | ISO Country | 190 quốc gia |
 | WB Aggregate | 13 mã tổng hợp |
@@ -193,7 +193,7 @@ Dataset này thay thế `WDI_CO2_Analysis.csv` trong quy trình chính. Điểm 
 - `Income Group`: aggregate nhóm thu nhập, dùng cho phân tích HIC/UMC/LMC/LIC.
 - `World` và `OECD`: aggregate tham chiếu.
 
-### 6.2 Cấu trúc 22 cột
+### 6.2 Cấu trúc 23 cột
 
 **Metadata và Tableau control (10 cột):**
 
@@ -210,12 +210,13 @@ Dataset này thay thế `WDI_CO2_Analysis.csv` trong quy trình chính. Điểm 
 | `region` | string | Khu vực địa lý WB cho quốc gia hoặc tên khu vực aggregate |
 | `income_group` | string | Nhóm thu nhập WB cho quốc gia hoặc aggregate nhóm thu nhập |
 
-**Indicator (8 cột) — Mã gốc WDI:**
+**Indicator (9 cột) — Mã gốc WDI:**
 
 | Cột | Indicator gốc | Đơn vị | Phục vụ |
 |---|---|---|---|
 | `co2_total_mt` | `EN.GHG.CO2.MT.CE.AR5` | Mt CO₂eq | MT1 |
 | `co2_per_capita` | `EN.GHG.CO2.PC.CE.AR5` | tấn CO₂eq/người | MT1, MT2 |
+| `carbon_intensity_gdp` | `EN.GHG.CO2.RT.GDP.KD` | kg CO₂eq / 2021 constant US$ GDP | MT3 |
 | `renewable_share` | `EG.FEC.RNEW.ZS` | % | MT4 |
 | `renewable_elec` | `EG.ELC.RNEW.ZS` | % | MT4 |
 | `elec_per_capita` | `EG.USE.ELEC.KH.PC` | kWh/người | MT4 |
@@ -279,12 +280,13 @@ Các rule dùng trong Tableau:
 
 **Quyết định xử lý NaN:** Giữ nguyên toàn bộ NaN. Không nội suy. Tableau xử lý NaN tự nhiên trên tất cả loại biểu đồ.
 
-### 6.5 Hai chỉ số không có trong dataset
+### 6.5 Chỉ số CO2 combustion không có trong dataset
 
 | Indicator Code | Tên cột dự kiến | Xử lý thay thế |
 |---|---|---|
 | `EN.ATM.CO2E.KT` | `co2_combustion_kt` | Không tồn tại trong WDICSV.csv phiên bản này. Dùng `co2_total_mt` thay thế |
-| `EN.ATM.CO2E.PP.GD` | `carbon_intensity` | Không tồn tại. Tính xấp xỉ bằng Tableau Calculated Field: `[co2_per_capita] * 1000 / [gdp_per_capita]` (đơn vị: kg CO₂ / USD GDP per capita hiện hành — không phải PPP) |
+
+Carbon intensity không cần tính xấp xỉ vì dataset cuối đã dùng indicator thật `EN.GHG.CO2.RT.GDP.KD` dưới tên cột `carbon_intensity_gdp`.
 
 ### 6.6 Lưu ý đặc thù cho từng mục tiêu phân tích
 
@@ -304,8 +306,8 @@ Các rule dùng trong Tableau:
 | Mục đích | Dataset nền lưu trữ, nộp bài | Dataset phân tích trực tiếp trên Tableau |
 | Định dạng | Long format | Wide format |
 | Kích thước | 196 MB — 1,313,977 dòng | 0.90 MB — 4,263 dòng |
-| Indicator | 354 (tất cả topic) | 8 (Environment + context) |
-| Cột | 9 | 22 |
+| Indicator | 354 (tất cả topic) | 9 (Environment + context) |
+| Cột | 9 | 23 |
 | Phái sinh | Không | 4 cột index/share |
 | Metadata địa lý | `country_type`, `topic`, `sub_topic` | `entity_level`, `aggregate_type`, `region`, `income_group`, flags Tableau |
 | WB Aggregate | 48 mã | 13 mã (được chọn lọc) |
@@ -334,7 +336,7 @@ WDICSV.csv (raw, 395K dòng, wide format)
        Melt → long, pivot → wide
        Gắn entity_level, aggregate_type, region, income_group
        Tính 4 cột phái sinh
-       → WDI_CO2_Energy_Economy_2000_2020.csv (4.263 dòng × 22 cột)
+       → WDI_CO2_Energy_Economy_2000_2020.csv (4.263 dòng × 23 cột)
 ```
 
 ---
