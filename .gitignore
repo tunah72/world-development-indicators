@@ -1,0 +1,63 @@
+# ==============================================================================
+# Gitignore for CSC10108 - World Development Indicators Data Visualization Project
+# ==============================================================================
+
+# --- OS-specific files ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# --- Python Virtual Environment ---
+.venv/
+venv/
+env/
+ENV/
+bin/
+lib/
+include/
+pip-selfcheck.json
+
+# --- Python & Jupyter Cache / Checkpoints ---
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.ipython/
+.jupyter/
+
+# --- IDEs & Editors ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# --- Large Datasets & Archives (CRITICAL: Files >50MB ignored to prevent upload issues) ---
+# Ignore zip files
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+
+# Ignore large CSV datasets (>50MB)
+data/WDICSV.csv
+data/WDIfootnote.csv
+data/processed/WDI_Cleaned_Final.csv
+
+# Keep smaller, essential datasets for Tableau and verification:
+# - data/processed/WDI_CO2_Energy_Economy_2000_2020.csv (Main Tableau data)
+# - data/processed/WDI_CO2_Analysis.csv
+# - data/WDICountry.csv
+# - data/WDISeries.csv
+# - data/WDIcountry-series.csv
+# - data/WDIseries-time.csv
+
+# --- Tableau specific ---
+# Avoid tracking local temporary Tableau folders if they get created
+*.twb.files/
