@@ -34,17 +34,16 @@
 
 | File | Mô tả |
 |---|---|
-| `notebooks/WDI_EDA.ipynb` | Pipeline EDA 9 sections + build dataset CO₂/Energy/Economy cho Tableau |
-| `data/processed/WDI_Cleaned_Final.csv` | Long format, 1.313.977 dòng, 354 indicators, 190 quốc gia |
+| `notebooks/WDI_EDA.ipynb` | Pipeline EDA 7 sections (47 cells) + build dataset CO₂/Energy/Economy cho Tableau |
 | `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv` | **File chính cho Tableau**: 4.263 dòng × 23 cột |
-| `figures/` | 12 figure PNG từ EDA |
+| `figures/` | 7 figure PNG từ EDA |
 
 **Cấu trúc `WDI_CO2_Energy_Economy_2000_2020.csv` (23 cột):**
 
 | Nhóm | Cột |
 |---|---|
 | Metadata + Tableau control (10) | `entity_code`, `entity_name`, `entity_level`, `aggregate_type`, `year`, `is_country`, `is_wb_aggregate`, `map_eligible`, `region`, `income_group` |
-| Indicator (9) | `co2_total_mt`, `co2_per_capita`, `carbon_intensity_gdp`, `renewable_share`, `renewable_elec`, `elec_per_capita`, `gdp_per_capita`, `gdp_growth`, `population` |
+| Indicator (9) | `co2_total_mt`, `co2_per_capita`, `carbon_intensity_gdp`, `renewable_share`, `renewable_elec`, `energy_per_capita`, `gdp_per_capita`, `gdp_growth`, `population` |
 | Phái sinh (4) | `co2_pc_index_2000`, `gdp_pc_index_2000`, `co2_total_index_2000`, `co2_share_world` |
 
 > Carbon intensity dùng indicator thật trong WDI: `EN.GHG.CO2.RT.GDP.KD` → `carbon_intensity_gdp`. Không cần tự tạo field xấp xỉ từ CO₂/người và GDP/người.
@@ -59,7 +58,7 @@
 | `co2_per_capita` | 2.1% — 4 quốc gia | Cấu trúc | Như trên (cascade từ co2_total_mt) | Như trên |
 | `renewable_share` | 0.5% — 3 quốc gia | Tản mạn | Báo cáo không đều | Tableau tự bỏ qua trên Line chart |
 | `renewable_elec` | 3.8% — 20 quốc gia | Hỗn hợp (cấu trúc + tản mạn) | 1 quốc gia không báo cáo; 19 quốc gia thiếu 1–20 năm — một số gap nhảy vọt (COG: 28%→93%) không đủ cơ sở nội suy | Bật "Connect Lines" trên Line chart |
-| `elec_per_capita` | 23.6% — **46 quốc gia** | Cấu trúc (21/21 năm) | IEA không thu thập dữ liệu điện cho đảo quốc nhỏ và nhiều LDC | Map: 46 quốc gia hiển thị "No data". Phân tích Income Group dùng WB Aggregate |
+| `energy_per_capita` | 20.8% — **16 quốc gia** | Cấu trúc (21/21 năm) | IEA/WB không thu thập năng lượng cho một số đảo quốc nhỏ và LDC | Map: 16 quốc gia hiển thị "No data". Phân tích Income Group dùng WB Aggregate |
 | `gdp_per_capita` | 0.6% — 3 quốc gia | Tản mạn cuối chuỗi | Data lag | Tableau tự bỏ qua |
 | `gdp_growth` | 1.0% — 5 quốc gia | Tản mạn đầu/cuối | Data lag + quốc gia mới | Tableau tự bỏ qua |
 | `co2_pc_index_2000` | 2.6% — 5 quốc gia | Cascade | Thiếu giá trị CO₂/người năm 2000 làm base | Lọc `[co2_pc_index_2000] IS NOT NULL` nếu cần |
@@ -73,7 +72,7 @@
 - **MT1 (Tuấn Anh):** 4 quốc gia (MNE, SRB, PSE, SSD) không có `co2_total_mt` trên map — ghi chú trong nhận xét báo cáo. Dùng WB Aggregate cho phân tích khu vực.
 - **MT2 (Xuân Trí):** `co2_per_capita` thiếu cùng 4 quốc gia. Scatter plot GDP vs CO₂: Tableau tự loại điểm NaN.
 - **MT3 (Đức Phúc):** `gdp_growth` thiếu 5 quốc gia — không ảnh hưởng trend analysis. Heatmap tự để trống ô NaN.
-- **MT4 (Trung Kiên):** `elec_per_capita` thiếu 46 quốc gia — choropleth map có khoảng trắng, chú thích "Coverage: 144/190 quốc gia ISO". Phân tích Income Group dùng WB Aggregate (HIC/UMC/LMC/LIC đầy đủ 21 năm). `renewable_elec`: bật "Connect Lines" trên Line chart để nối qua NaN.
+- **MT4 (Trung Kiên):** `energy_per_capita` thiếu 16 quốc gia (20.8% Country rows) — choropleth map có khoảng trắng nhỏ, chú thích "Coverage: 174/190 quốc gia ISO". Phân tích Income Group dùng WB Aggregate (HIC/UMC/LMC/LIC đầy đủ 21 năm). `renewable_elec`: bật "Connect Lines" trên Line chart để nối qua NaN.
 
 ---
 
@@ -99,7 +98,7 @@
 | Quy ước | Chi tiết |
 |---|---|
 | Notebook duy nhất | `notebooks/WDI_EDA.ipynb` — không tạo file notebook riêng lẻ |
-| Đường dẫn dữ liệu | Raw: `data/` · Processed: `data/processed/` · Figures: `figures/` |
+| Đường dẫn dữ liệu | Raw: `data/raw/` · Processed: `data/processed/` · Figures: `figures/` |
 | Biến đường dẫn | Dùng `DATA_DIR`, `PROCESSED_DIR`, `FIGURES_DIR` đã định nghĩa — không hardcode string |
 | Sau khi sửa notebook | Restart Kernel → Run All → kiểm tra không có lỗi → KHÔNG xóa output |
 | Tên biến | snake_case, tiếng Anh, mô tả rõ nội dung |
@@ -263,10 +262,10 @@ co2_total_pct_change =
 
 **3 câu hỏi nghiên cứu:**
 1. Renewable share tăng/giảm bao nhiêu điểm % ở mỗi Income Group từ 2000 đến 2020?
-2. Tiêu thụ điện per capita tăng có đi kèm tăng tỷ trọng renewable không?
+2. Tiêu thụ năng lượng per capita tăng có đi kèm tăng tỷ trọng renewable không?
 3. Khu vực nào có tốc độ tăng renewable share cao nhất và thấp nhất?
 
-**Indicators:** `renewable_share`, `renewable_elec`, `elec_per_capita` + **1 Calculated Field trong Tableau:**
+**Indicators:** `renewable_share`, `renewable_elec`, `energy_per_capita` + **1 Calculated Field trong Tableau:**
 
 ```
 // Phần năng lượng NON-renewable — dùng cho stacked area chart
@@ -276,7 +275,7 @@ non_renewable_share = 100 - [renewable_share]
 
 > `renewable_share` và `renewable_elec` có mẫu số khác nhau (final energy vs electricity output) — **không dùng chung trong cùng một stacked chart**. Area stacked chart dùng `renewable_share` + `non_renewable_share` duy nhất.
 
-> `elec_per_capita` có 23,6% NaN ở ISO Country (coverage 144/190 quốc gia có chuỗi đầy đủ 2000–2020 (146/190 có ít nhất 1 năm)). Đủ dùng cho phân tích theo Income Group, nhưng choropleth map sẽ có khoảng trống.
+> `energy_per_capita` (EG.USE.PCAP.KG.OE — tổng năng lượng per capita, kg dầu quy đổi) có 20,8% NaN ở ISO Country (16/190 quốc gia thiếu toàn bộ chuỗi 2000–2020 do IEA/WB không thu thập). Đủ dùng cho phân tích theo Income Group và map với khoảng trắng nhỏ hơn indicator cũ.
 
 **5 biểu đồ:**
 
@@ -284,7 +283,7 @@ non_renewable_share = 100 - [renewable_share]
 |---|---|---|
 | 1 | Line chart | Renewable share (%) theo Income Group 2000–2020 |
 | 2 | Area chart (stacked %) | Cơ cấu renewable vs non-renewable theo khu vực |
-| 3 | Scatter plot | Tiêu thụ điện per capita (kWh) vs Renewable share (%) |
+| 3 | Scatter plot | Tiêu thụ năng lượng per capita (kg dầu quy đổi) vs Renewable share (%) |
 | 4 | Bar chart (ranked) | Top & Bottom 10 quốc gia tăng renewable share 2000→2020 |
 | 5 | Bubble chart | Renewable share × CO₂ per capita × GDP per capita (bubble size) |
 
@@ -504,7 +503,7 @@ Action: Click khu vực trên Bar → Heatmap lọc theo khu vực đó
 │ Scatter — tiêu thụ điện         │ Bar — Top & Bottom 10 quốc   │
 │ vs renewable share              │ gia tăng renewable 2000→2020 │
 │ Trả lời CQ2: điện ↑ renewable ↑?│ Trả lời CQ3: khu vực nhanh  │
-│ Lưu ý: 144/190 quốc gia có data │ nhất / chậm nhất             │
+│ Lưu ý: 174/190 quốc gia có data │ nhất / chậm nhất             │
 └─────────────────────────────────┴──────────────────────────────┘
 Filter: Year, Region (áp dụng toàn dashboard)
 Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
@@ -558,10 +557,10 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 ### Phase 1 — Setup & Dữ liệu | 19/05 | [HOÀN TẤT]
 
 **Nhóm chung:**
-- [x] Pipeline dữ liệu: `notebooks/WDI_EDA.ipynb` (9 sections, chạy không lỗi)
-- [x] `data/processed/WDI_Cleaned_Final.csv` — 1.313.977 dòng, 354 indicators
+- [x] Pipeline dữ liệu: `notebooks/WDI_EDA.ipynb` (7 sections, 47 cells, chạy không lỗi)
 - [x] `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv` — 4.263 dòng × 23 cột
-- [x] `figures/` — 12 PNG từ EDA
+- [x] `figures/` — 7 PNG từ EDA
+- [x] Raw data đặt tại `data/raw/`, extracted CSV trong `data/raw/`
 
 **Tuấn Anh:**
 - [ ] Cài Tableau Public/Desktop
@@ -628,10 +627,10 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 - [ ] Worksheet `KPI_Carbon_Intensity`: KPI widget "% thay đổi `carbon_intensity_gdp` 2000→2020" cho Overview
 
 **Trung Kiên:**
-- [ ] Worksheet `TrungKien_03_ElecPC_vs_Renewable_Scatter`: Scatter tiêu thụ điện vs renewable
+- [ ] Worksheet `TrungKien_03_EnergyPC_vs_Renewable_Scatter`: Scatter tiêu thụ năng lượng per capita vs renewable share
 - [ ] Worksheet `TrungKien_04_RenewableChange_Bar`: Bar top/bottom 10 quốc gia
 - [ ] Worksheet `TrungKien_05_Bubble_Renewable_CO2_GDP`: Bubble chart 3 chiều
-- [ ] Lưu ý: `elec_per_capita` NaN 23,6% — chú thích trên biểu đồ nếu cần
+- [ ] Lưu ý: `energy_per_capita` NaN 20,8% (16/190 quốc gia trắng) — chú thích Coverage trên biểu đồ
 - [ ] Worksheet `KPI_Renewable`: KPI widget "Renewable share 2020 vs 2000" cho Overview
 
 ---
@@ -657,7 +656,7 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 **Trung Kiên:**
 - [ ] `Renewable_Energy`: 5 worksheet MT4, filter Year + Region
 - [ ] Tooltip Bubble chart: Country + Year + renewable_share (%) + CO₂ per capita + GDP per capita
-- [ ] Chú thích trên worksheet `elec_per_capita`: "Coverage: 144/190 quốc gia ISO"
+- [ ] Chú thích trên worksheet `energy_per_capita`: "Coverage: 174/190 quốc gia ISO"
 - [ ] Hoàn thiện `KPI_Renewable`
 - [ ] `Overview` lắp ráp hoàn chỉnh: ghép 4 KPI widget từ các thành viên + Line chart CO₂ toàn cầu + Choropleth map CO₂ per capita + navigation buttons sang 4 Dashboard cá nhân
 - [ ] Filter `Year`, `Region`, `Income Group` hoạt động xuyên suốt Overview
@@ -758,15 +757,16 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 [Tên_Nhóm]/
 ├── data/
 │   ├── raw/
-│   │   └── WDI_CSV_2026_04_09.zip        (raw — giữ nguyên)
-│   ├── WDISeries.csv
-│   ├── WDICountry.csv
+│   │   ├── WDI_CSV.zip                   (raw — giữ nguyên)
+│   │   ├── WDICSV.csv
+│   │   ├── WDISeries.csv
+│   │   ├── WDICountry.csv
+│   │   └── ...                           (các file WDI khác)
 │   └── processed/
-│       ├── WDI_Cleaned_Final.csv         (output Section 7 của notebook)
-│       └── WDI_CO2_Energy_Economy_2000_2020.csv  (output Section 9 của notebook)
+│       └── WDI_CO2_Energy_Economy_2000_2020.csv  (output Section 7 của notebook)
 ├── notebooks/
 │   └── WDI_EDA.ipynb                     (đã chạy lại, KHÔNG xóa output)
-├── figures/                              (12 PNG từ EDA)
+├── figures/                              (7 PNG từ EDA)
 ├── WDI_Dashboard.twbx
 ├── video_01_tableau_huongdan.mp4
 ├── video_02_ketqua_phantich.mp4
@@ -797,5 +797,5 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 | `docs/requirements.md` | Yêu cầu đồ án gốc |
 | `docs/eda_report.md` | Kết quả EDA: missing rate, coverage, khuyến nghị indicator |
 | `docs/WDI_CO2_Energy_Economy_2000_2020_columns.md` | Tài liệu schema dataset chính cho Tableau |
-| `notebooks/WDI_EDA.ipynb` | Pipeline đầy đủ: EDA (Section 1–7) → quyết định (Section 8) → preprocessing (Section 9) |
+| `notebooks/WDI_EDA.ipynb` | Pipeline đầy đủ: EDA (Section 1–5) → quyết định indicator (Section 6) → build dataset (Section 7) |
 | `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv` | Dataset chính cho Tableau |

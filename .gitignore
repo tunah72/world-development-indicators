@@ -49,6 +49,9 @@ __pycache__/
 data/WDICSV.csv
 data/WDIfootnote.csv
 data/processed/WDI_Cleaned_Final.csv
+data/processed/WDI_Cleaned.csv
+data/raw/WDICSV.csv
+data/raw/WDIfootnote.csv
 
 # Keep smaller, essential datasets for Tableau and verification:
 # - data/processed/WDI_CO2_Energy_Economy_2000_2020.csv (Main Tableau data)
@@ -61,3 +64,6 @@ data/processed/WDI_Cleaned_Final.csv
 # --- Tableau specific ---
 # Avoid tracking local temporary Tableau folders if they get created
 *.twb.files/
+
+# --- Personal Notes ---
+plan_review.md

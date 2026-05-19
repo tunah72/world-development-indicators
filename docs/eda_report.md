@@ -1,7 +1,7 @@
 # Báo cáo EDA — World Development Indicators (WDI)
 
 **Ngày thực hiện:** 19/05/2026  
-**Notebook:** `notebooks/WDI_EDA.ipynb` (58 cells, 32 code cells, toàn bộ đã chạy)  
+**Notebook:** `notebooks/WDI_EDA.ipynb` (47 cells, 22 code cells, toàn bộ đã chạy)  
 **Mục đích:** Tài liệu này tóm tắt kết quả khám phá dữ liệu, quyết định tiền xử lý và tính chất của hai dataset đầu ra. Đây là căn cứ để viết phần **Tiền xử lý dữ liệu** trong báo cáo đồ án.
 
 ---
@@ -120,7 +120,7 @@ Giai đoạn 2000–2020 có mật độ dữ liệu cao nhất và ổn định
 **Ngưỡng:** missing < 50% trên toàn bộ giai đoạn 1960–2025.  
 **Kết quả:** Giữ lại 354/1,486 indicators.
 
-*Lưu ý:* Ngưỡng này tính trên toàn bộ lịch sử, dẫn đến một số indicator chỉ được thu thập từ năm 2000 (ví dụ: các chỉ số IEA về năng lượng) bị loại khỏi `WDI_Cleaned_Final.csv`. Các indicator này vẫn được đưa vào `WDI_CO2_Energy_Economy_2000_2020.csv` qua bước xử lý riêng, sau khi xác nhận có missing rate thấp trong giai đoạn 2000–2020.
+*Lưu ý:* Ngưỡng này tính trên toàn bộ lịch sử. Một số indicator chỉ bắt đầu thu thập từ năm 2000 (ví dụ: các chỉ số IEA về năng lượng) sẽ có missing cao trên toàn lịch sử nhưng missing thấp trong 2000–2020. Các indicator này được đưa vào `WDI_CO2_Energy_Economy_2000_2020.csv` qua bước xử lý riêng (Section 6), sau khi xác nhận missing rate trong giai đoạn 2000–2020.
 
 ### 4.3 Lọc quốc gia
 
@@ -142,32 +142,16 @@ Kịch bản đã chọn cân bằng giữa chất lượng và phạm vi phân 
 
 ## 5. Dataset trung gian — `WDI_Cleaned_Final.csv`
 
-| Thuộc tính | Giá trị |
+> **Lưu ý (cập nhật sau refactoring):** File này **không còn được tạo ra** bởi notebook sau khi refactoring. Quy trình đã tinh gọn thành 2 giai đoạn — đi thẳng từ raw WDI sang dataset Tableau-ready mà không qua bước trung gian. Nếu cần nộp bài theo yêu cầu cũ, có thể tái tạo thủ công bằng cách melt `WDICSV.csv` với bộ lọc 354 indicators + 190 quốc gia. Xem chi tiết thiết kế tại `refact_dataset.md`.
+
+Mô tả lịch sử (không còn được sản xuất):
+
+| Thuộc tính | Giá trị cũ |
 |---|---|
-| Đường dẫn | `data/processed/WDI_Cleaned_Final.csv` |
 | Định dạng | Long format (mỗi dòng = 1 quốc gia × 1 indicator × 1 năm) |
 | Shape | 1,313,977 dòng × 9 cột |
-| Giai đoạn | 2000–2020 (21 năm) |
 | Indicator | 354 (missing < 50% trên toàn bộ dataset) |
 | ISO Country | 190 quốc gia (coverage ≥ 50%) |
-| WB Aggregate | 48 mã tổng hợp |
-| Encoding | UTF-8 BOM (tương thích Tableau) |
-
-**Cấu trúc 9 cột:**
-
-| Cột | Kiểu | Mô tả |
-|---|---|---|
-| `country_code` | string | Mã ISO 3166 alpha-3 hoặc WB aggregate code |
-| `country_name` | string | Tên đầy đủ |
-| `indicator_code` | string | Mã chỉ số WDI |
-| `indicator_name` | string | Tên đầy đủ chỉ số |
-| `Year` | integer | Năm (2000–2020) |
-| `Value` | float | Giá trị đo |
-| `country_type` | string | `"ISO Country"` hoặc `"WB Aggregate"` |
-| `topic` | string | General Topic (12 nhóm từ WDISeries.csv) |
-| `sub_topic` | string | Sub-topic chi tiết |
-
-**Mục đích:** File nền lưu trữ toàn bộ dữ liệu đã lọc chất lượng. Được yêu cầu trong cấu trúc nộp bài.
 
 ---
 
@@ -219,7 +203,7 @@ Dataset này thay thế `WDI_CO2_Analysis.csv` trong quy trình chính. Điểm 
 | `carbon_intensity_gdp` | `EN.GHG.CO2.RT.GDP.KD` | kg CO₂eq / 2021 constant US$ GDP | MT3 |
 | `renewable_share` | `EG.FEC.RNEW.ZS` | % | MT4 |
 | `renewable_elec` | `EG.ELC.RNEW.ZS` | % | MT4 |
-| `elec_per_capita` | `EG.USE.ELEC.KH.PC` | kWh/người | MT4 |
+| `energy_per_capita` | `EG.USE.PCAP.KG.OE` | kg dầu quy đổi/người | MT4 |
 | `gdp_per_capita` | `NY.GDP.PCAP.CD` | USD hiện hành | MT2, MT3 |
 | `gdp_growth` | `NY.GDP.MKTP.KD.ZG` | % hàng năm | MT3 |
 | `population` | `SP.POP.TOTL` | người | MT1 (bubble size) |
@@ -267,14 +251,14 @@ Các rule dùng trong Tableau:
 | `co2_total_index_2000` | 2.6% | 105 | Cascade từ co2_total_mt |
 | `renewable_elec` | 3.8% | 152 | Hỗn hợp |
 | `gdp_pc_index_2000` | 0.8% | 32 | Cascade từ gdp_per_capita |
-| `elec_per_capita` | **23.6%** | 941 | **Cấu trúc (46 quốc gia)** |
+| `energy_per_capita` | **20.8%** | 829 | **Cấu trúc (16 quốc gia)** |
 
 **Phân loại NaN và nguyên nhân:**
 
 | Loại | Cột | Quốc gia/Lý do | Xử lý |
 |---|---|---|---|
 | Cấu trúc — thay đổi lãnh thổ | `co2_total_mt`, `co2_per_capita` | MNE, SRB (tách từ SCG 2006); SSD (độc lập 2011); PSE (lãnh thổ đặc biệt) | Giữ NaN. WB Aggregate đủ dữ liệu |
-| Cấu trúc — nguồn không thu thập | `elec_per_capita` | 46 quốc gia (đảo quốc nhỏ, LDC) không báo cáo cho IEA | Giữ NaN. Phân tích Income Group dùng WB Aggregate |
+| Cấu trúc — nguồn không thu thập | `energy_per_capita` | 16 quốc gia (đảo quốc nhỏ, LDC) không báo cáo cho IEA/WB. Thay thế `EG.USE.ELEC.KH.PC` vốn thiếu 44/190 quốc gia | Giữ NaN. Phân tích Income Group dùng WB Aggregate |
 | Tản mạn — gap trong chuỗi | `renewable_elec` | 19 quốc gia thiếu 1–20 năm; một số gap nhảy vọt (COG: 28%→93%) không đủ cơ sở nội suy | Giữ NaN. Bật "Connect Lines" trên Line chart |
 | Tản mạn — data lag | `gdp_per_capita`, `gdp_growth` | Cuối chuỗi hoặc quốc gia mới thành lập | Giữ NaN |
 
@@ -295,7 +279,7 @@ Carbon intensity không cần tính xấp xỉ vì dataset cuối đã dùng ind
 | MT1 | 4 quốc gia (MNE, SRB, PSE, SSD) không có dữ liệu CO₂ — cần ghi chú trên map |
 | MT2 | `co2_per_capita` của WB Aggregate (HIC/LIC) đầy đủ 21 năm — dùng cho so sánh nhóm |
 | MT3 | Có sẵn cả `co2_pc_index_2000`, `gdp_pc_index_2000` và `co2_total_index_2000`; không cần tạo thêm Calculated Field cho index cơ bản |
-| MT4 | `elec_per_capita`: 144/190 quốc gia có chuỗi đầy đủ 2000–2020; 146/190 có ít nhất 1 năm. `renewable_share` và `renewable_elec` có mẫu số khác nhau — không dùng chung trong stacked chart |
+| MT4 | `energy_per_capita` (EG.USE.PCAP.KG.OE): 174/190 quốc gia có ít nhất 1 năm dữ liệu; 16 quốc gia trắng hoàn toàn. `renewable_share` và `renewable_elec` có mẫu số khác nhau — không dùng chung trong stacked chart |
 
 ---
 
@@ -317,22 +301,21 @@ Carbon intensity không cần tính xấp xỉ vì dataset cuối đã dùng ind
 ## 8. Tóm tắt quy trình tiền xử lý
 
 ```
-WDICSV.csv (raw, 395K dòng, wide format)
+data/raw/WDICSV.csv (raw, 395K dòng, wide format)
     │
-    ├─[Section 1–7]─────────────────────────────────────────────────
-    │  EDA: phân tích missing, country code, topic, time series
+    ├─[Section 1–5]─────────────────────────────────────────────────
+    │  EDA: phân tích missing theo năm/indicator/topic,
+    │       phân loại country code, coverage quốc gia,
+    │       phân tích indicator theo chủ đề (Environment)
     │
-    ├─[Section 7]───────────────────────────────────────────────────
-    │  Lọc: indicator < 50% NaN, quốc gia ≥ 50% coverage, năm 2000–2020
-    │  Melt wide → long, gắn country_type, topic, sub_topic
-    │  → WDI_Cleaned_Final.csv (354 indicators, 190 quốc gia)
+    ├─[Section 6]───────────────────────────────────────────────────
+    │  Quyết định: chọn Topic Environment, giai đoạn 2000-2020
+    │  Liệt kê ứng viên từ topic/sub-topic thật (WDISeries.csv)
+    │  Tính missing rate trên 203 entities → chọn 9 indicator
+    │  → energy_per_capita thay thế elec_per_capita (coverage tốt hơn)
     │
-    ├─[Section 8]───────────────────────────────────────────────────
-    │  Quyết định: chọn Topic Environment
-    │  Kiểm kê 10 indicator mục tiêu → 8/10 có sẵn trong dataset
-    │
-    └─[Section 9]───────────────────────────────────────────────────
-       Lọc 8 indicator, 190 ISO Country + 13 WB Aggregate, năm 2000–2020
+    └─[Section 7]───────────────────────────────────────────────────
+       Lọc 9 indicator, 190 ISO Country + 13 WB Aggregate, năm 2000–2020
        Melt → long, pivot → wide
        Gắn entity_level, aggregate_type, region, income_group
        Tính 4 cột phái sinh

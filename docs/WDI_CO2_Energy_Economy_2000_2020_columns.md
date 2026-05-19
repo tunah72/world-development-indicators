@@ -76,7 +76,7 @@ WB Aggregate được giữ trực tiếp từ WDI, không tự tính lại từ
 | `carbon_intensity_gdp` | `EN.GHG.CO2.RT.GDP.KD` | kg CO2e per 2021 constant US$ GDP | MT3 |
 | `renewable_share` | `EG.FEC.RNEW.ZS` | % final energy consumption | MT4 |
 | `renewable_elec` | `EG.ELC.RNEW.ZS` | % electricity output | MT4 |
-| `elec_per_capita` | `EG.USE.ELEC.KH.PC` | kWh/người | MT4 |
+| `energy_per_capita` | `EG.USE.PCAP.KG.OE` | kg dầu quy đổi/người | MT4 |
 | `gdp_per_capita` | `NY.GDP.PCAP.CD` | current USD | MT2, MT3 |
 | `gdp_growth` | `NY.GDP.MKTP.KD.ZG` | % hằng năm | MT3 |
 | `population` | `SP.POP.TOTL` | người | Context/KPI |
@@ -84,6 +84,7 @@ WB Aggregate được giữ trực tiếp từ WDI, không tự tính lại từ
 ### Lưu ý indicator
 
 - `renewable_share` và `renewable_elec` khác mẫu số. Không dùng chung trong một stacked chart.
+- `energy_per_capita` (EG.USE.PCAP.KG.OE) đo tổng năng lượng tiêu thụ per capita, không phải riêng điện. Cặp tự nhiên với `renewable_share` (cùng mẫu số final energy). Đơn vị: kg oil equivalent (1 kg OE ≈ 11.63 kWh).
 - Nếu cần stacked renewable vs non-renewable, dùng:
 
 ```text
@@ -143,7 +144,7 @@ Các NaN indicator được giữ nguyên, không nội suy:
 | `co2_total_mt` | 4 country thiếu toàn bộ chuỗi |
 | `co2_per_capita` | Cascade từ `co2_total_mt` |
 | `carbon_intensity_gdp` | Missing thấp; là indicator thật trong WDI cho carbon intensity |
-| `elec_per_capita` | Missing cao do IEA không thu thập ở một số đảo quốc/LDC |
+| `energy_per_capita` | 16/190 quốc gia thiếu toàn bộ chuỗi (IEA/WB không thu thập). Thay thế `EG.USE.ELEC.KH.PC` vốn có 44/190 quốc gia trắng. WB Aggregate (WLD, HIC, EAS…) đầy đủ 0% missing |
 | `income_group` | Thiếu ở một số country theo metadata WDI; không thiếu ở 4 Income Group aggregate |
 
 ---
