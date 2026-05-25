@@ -1,6 +1,6 @@
-# Hướng dẫn Tableau Public cho Nguyễn Trần Trung Kiên
+# Hướng dẫn sử dụng Tableau Public cho Đồ án 2
 
-Tài liệu này được biên soạn riêng để giúp bạn cài đặt, thiết lập ban đầu và xuất file đóng gói `.twbx` phục vụ đồ án Lab 2 bằng **Tableau Public** (phiên bản hoàn toàn miễn phí).
+Tài liệu này được biên soạn để hướng dẫn cài đặt, thiết lập ban đầu và xuất file đóng gói `.twbx` phục vụ đồ án Lab 2 bằng **Tableau Public** (phiên bản hoàn toàn miễn phí).
 
 ---
 
@@ -8,7 +8,7 @@ Tài liệu này được biên soạn riêng để giúp bạn cài đặt, thi
 
 1.  **Tải bộ cài đặt:**
     *   Truy cập trang chủ: [Tableau Public Download](https://public.tableau.com/en-us/s/download)
-    *   Nhập địa chỉ email của bạn (có thể dùng email sinh viên) và click nút **"DOWNLOAD THE APP"**.
+    *   Nhập địa chỉ email của bạn và click nút **"DOWNLOAD THE APP"**.
     *   Trang web sẽ tự động tải xuống file cài đặt (dạng `.exe` cho Windows, dung lượng khoảng 400–500 MB).
 2.  **Cài đặt:**
     *   Mở file vừa tải xuống.
@@ -23,7 +23,7 @@ Tài liệu này được biên soạn riêng để giúp bạn cài đặt, thi
 Sau khi cài đặt xong, hãy mở Tableau Public lên. Giao diện trang chủ sẽ xuất hiện.
 
 1.  Tại bảng bên trái, dưới mục **Connect** (Kết nối) ➔ chọn **To a File** ➔ click chọn **Text file** (vì file dữ liệu của chúng ta là định dạng `.csv`).
-2.  Tìm và chọn đường dẫn đến file dữ liệu chính đã qua xử lý trong repo của bạn:
+2.  Tìm và chọn đường dẫn đến file dữ liệu chính đã qua xử lý trong repo:
     `world-development-indicators/data/processed/WDI_CO2_Energy_Economy_2000_2020.csv`
 3.  Tableau sẽ hiển thị bảng dữ liệu xem trước (Data Preview) ở phía dưới. 
     *   Hãy kiểm tra cột `year`: Nếu ở đầu tiêu đề cột có biểu tượng `#` (số), nghĩa là Tableau đã nhận diện đúng kiểu dữ liệu Số nguyên.
@@ -61,7 +61,7 @@ Cách gán màu trong Tableau:
 
 ## 🧮 Bước 5: Tạo Calculated Field (Trường tính toán)
 
-Bạn cần tạo cột `non_renewable_share` (tỷ lệ năng lượng không tái tạo) để vẽ biểu đồ miền (Area Chart).
+Để vẽ biểu đồ miền (Area Chart), chúng ta cần cột `non_renewable_share` (tỷ lệ năng lượng không tái tạo).
 
 1.  Tại cột danh sách dữ liệu bên trái, click chuột phải vào một vùng trống bất kỳ hoặc click dấu mũi tên nhỏ ở góc trên bên phải của khung Search ➔ chọn **Create Calculated Field...**
 2.  Đặt tên cho trường dữ liệu mới (ô phía trên): `non_renewable_share`
@@ -78,7 +78,7 @@ Bạn cần tạo cột `non_renewable_share` (tỷ lệ năng lượng không t
 
 > [!WARNING]
 > **Điểm đặc thù của Tableau Public:**
-> Phiên bản Public **không cho phép** bạn lưu file trực tiếp xuống máy tính của bạn dưới dạng `.twbx` ngay từ đầu. Bạn bắt buộc phải đăng tải lên tài khoản Cloud của Tableau Public trước, sau đó mới tải xuống file `.twbx`.
+> Phiên bản Public **không cho phép** bạn lưu file trực tiếp xuống máy tính dưới dạng `.twbx` ngay từ đầu. Bạn bắt buộc phải đăng tải lên tài khoản Cloud của Tableau Public trước, sau đó mới tải xuống file `.twbx`.
 
 Các bước thực hiện lưu và chia sẻ file đóng gói:
 
