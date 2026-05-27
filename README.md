@@ -90,3 +90,5 @@ Tệp dữ liệu tinh gọn phục vụ trực tiếp cho Tableau Dashboard bao
 - **Không commit tệp dữ liệu lớn:** Tuyệt đối không commit các file CSV gốc hoặc zip của WDI (>50MB). Chúng đã được cấu hình trong `.gitignore`.
 - **Nhất quán mã màu Tableau:** Sử dụng đúng mã màu theo quy ước nhóm tại `plan.md` cho các nhóm thu nhập (Income Groups) trên Tableau.
 - **Mã nguồn sạch:** Thực hiện *Restart Kernel & Run All* trước khi commit Jupyter Notebook để tránh lưu các lỗi runtime tạm thời.
+- **Quy trình làm việc nhóm với Tableau:** Đọc hướng dẫn cộng tác, chia sẻ file Tableau và tránh xung đột Git (Merge Conflict) tại [tableau_git_workflow.md](file:///d:/monhoc_D/Data%20Visualization/world-development-indicators/docs/tableau_git_workflow.md).
+
