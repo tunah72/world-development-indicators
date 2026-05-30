@@ -64,6 +64,11 @@ data/raw/WDIfootnote.csv
 # --- Tableau specific ---
 # Avoid tracking local temporary Tableau folders if they get created
 *.twb.files/
+# Ignore Tableau temporary, recovery, and lock files
+~*.twb
+~*.twbx
+~*.twbr
+~$*.twb*
 
 # --- Personal Notes ---
-plan_review.md
+plan_review.md
