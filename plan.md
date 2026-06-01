@@ -312,7 +312,7 @@ WDI_Dashboard.twbx
 ├── 24 Worksheets
 │   ├── [MT1 — Tuấn Anh]
 │   │   ├── TuanAnh_01_CO2_Total_Trend        Line chart — tổng CO₂ toàn cầu
-│   │   ├── TuanAnh_02_CO2_Top10_Countries    Bar chart — top 15 quốc gia
+│   │   ├── TuanAnh_02_CO2_Top10_Countries    Bar chart — top 10 quốc gia
 │   │   ├── TuanAnh_03_CO2_ByRegion_Line      Line chart — CO₂ theo 7 khu vực
 │   │   ├── TuanAnh_04_CO2_Map                Choropleth map — CO₂ tổng
 │   │   ├── TuanAnh_05_CO2_Share_Slope        Slope chart — tỷ trọng 2000→2020
