@@ -1,0 +1,120 @@
+%================================================
+% 3. QUY TRÌNH DỮ LIỆU
+%================================================
+\section{Quy trình dữ liệu}
+
+Toàn bộ quy trình thu thập và tiền xử lý được thực hiện bằng Python (pandas, NumPy) trong notebook \texttt{notebooks/WDI\_EDA.ipynb}. Các số liệu trong mục này đều có thể kiểm chứng bằng cách chạy lại notebook.
+
+\subsection{Thu thập dữ liệu}
+
+Dữ liệu được tải trực tiếp từ kho công khai của Ngân hàng Thế giới\footnote{\url{https://databank.worldbank.org/data/download/WDI_CSV.zip}}. File chính \texttt{WDICSV.csv} (187 MB) ở định dạng \textit{wide} (mỗi năm là một cột), gồm 395.276 dòng $\times$ 70 cột (4 cột mô tả và 66 cột năm, 1960--2025).
+
+Mỗi mã quốc gia trong dữ liệu được phân thành ba loại (Hình~\ref{fig:country_types}): 217 mã \textit{ISO Country} (81,6\%) là quốc gia/vùng lãnh thổ thực; 48 mã \textit{WB Aggregate} (18,0\%) là các nhóm tổng hợp theo khu vực và nhóm thu nhập do World Bank tính sẵn; và 1 mã không phân loại. Việc phân biệt hai loại này là điều kiện bắt buộc trước khi phân tích, vì WB Aggregate đã bao gộp các quốc gia thành viên; gộp chung ISO Country và WB Aggregate trong cùng một phép tổng hợp sẽ gây trùng đếm (\textit{double-counting}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{eda_country_types.png}
+    \caption{Phân loại 266 mã quốc gia trong dữ liệu gốc. Nguồn: nhóm thực hiện từ dữ liệu WDI.}
+    \label{fig:country_types}
+\end{figure}
+
+\subsection{Tiền xử lý dữ liệu}
+\label{subsec:tienxuly}
+
+\textbf{Khảo sát chất lượng dữ liệu.} Toàn bộ dataset gốc có tỷ lệ ô khuyết (NaN) là 65,9\%. Tỷ lệ này biến thiên mạnh theo năm (Hình~\ref{fig:quality}, trái): thấp nhất ở năm 2015 (42,6\%) và tăng vọt ở các năm gần đây (94,3\% năm 2025), phù hợp với độ trễ báo cáo của số liệu kinh tế--xã hội. Xét theo từng chỉ số, phân phối tỷ lệ khuyết có hai đỉnh rõ rệt --- một nhóm lớn gần 100\% NaN (chỉ số gần như không có dữ liệu) và một nhóm có độ phủ cao; chỉ 354/1.486 chỉ số đạt ngưỡng khuyết dưới 50\%. Xét theo chủ đề (Hình~\ref{fig:quality}, phải), \textbf{Environment} là nhóm có tỷ lệ chỉ số đạt ngưỡng tốt cao nhất (45\%), củng cố lựa chọn chủ đề ở Mục~2.1.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{eda_missing_by_year.png}
+        \caption{Tỷ lệ khuyết theo năm}
+        \label{fig:missing_year}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{eda_indicator_usability_by_topic.png}
+        \caption{Tỷ lệ chỉ số đạt ngưỡng tốt theo chủ đề}
+        \label{fig:usability}
+    \end{subfigure}
+    \caption{Khảo sát chất lượng dữ liệu WDI. Nguồn: nhóm thực hiện từ dữ liệu WDI.}
+    \label{fig:quality}
+\end{figure}
+
+\textbf{Quyết định lọc.} Dựa trên khảo sát trên, nhóm áp dụng ba bộ lọc:
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textit{Thời gian:} giữ giai đoạn 2000--2020 (21 năm) --- thập kỷ 2000s và 2010s có mật độ dữ liệu hợp lệ cao nhất (lần lượt 1,57 và 1,73 triệu data points), trong khi giai đoạn trước 2000 và sau 2020 có tỷ lệ khuyết cao.
+    \item \textit{Chỉ số:} giữ các chỉ số có tỷ lệ khuyết dưới 50\% $\rightarrow$ còn 354/1.486 chỉ số.
+    \item \textit{Quốc gia:} giữ các quốc gia có độ phủ từ 50\% trở lên $\rightarrow$ còn 190/217 ISO Country (27 mã bị loại chủ yếu là đảo quốc nhỏ và lãnh thổ phụ thuộc).
+\end{itemize}
+
+Bảng~\ref{tab:scenarios} so sánh các kịch bản ngưỡng lọc đã đánh giá. Cấu hình được chọn (khuyết $<50\%$ và độ phủ $\geq 50\%$) cân bằng giữa chất lượng và phạm vi: đủ chỉ số bao phủ bốn mục tiêu và đủ số quốc gia để vẽ bản đồ choropleth có ý nghĩa.
+
+\begin{table}[H]
+    \centering
+    \caption{So sánh các kịch bản ngưỡng lọc dữ liệu}
+    \label{tab:scenarios}
+    \begin{tabularx}{\textwidth}{L c c c c c}
+        \toprule
+        \textbf{Kịch bản} & \textbf{Ngưỡng chỉ số} & \textbf{Ngưỡng quốc gia} & \textbf{Số dòng} & \textbf{Chỉ số} & \textbf{Quốc gia} \\
+        \midrule
+        Lỏng nhất            & $<80\%$ & $\geq 20\%$ & $\sim$3,67M & $\sim$800 & $\sim$220 \\
+        \textbf{Đã chọn}     & $\mathbf{<50\%}$ & $\mathbf{\geq 50\%}$ & \textbf{1,31M} & \textbf{354} & \textbf{190} \\
+        Chặt hơn             & $<30\%$ & $\geq 70\%$ & $\sim$0,5M  & $\sim$150 & $\sim$150 \\
+        Khắt khe nhất        & $<20\%$ & $\geq 80\%$ & $\sim$0,09M & 85 & 53 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Với phần NaN còn lại trong dataset cuối, nhóm \textbf{giữ nguyên, không nội suy}, vì phần lớn là khuyết cấu trúc (do thay đổi lãnh thổ hoặc nguồn không thu thập) chứ không phải lỗi ngẫu nhiên; Tableau xử lý giá trị khuyết một cách tự nhiên trên từng loại biểu đồ.
+
+\subsection{Mô tả dữ liệu sau Tiền xử lý}
+
+Kết quả tiền xử lý là dataset phân tích \texttt{WDI\_CO2\_Energy\_Economy\_2000\_2020.csv} ở định dạng wide, gồm \textbf{4.263 dòng $\times$ 23 cột} (mỗi dòng là một entity trong một năm). 23 cột chia thành ba nhóm: 10 cột metadata/điều khiển hiển thị (mã, tên, cấp entity, cờ \texttt{map\_eligible}, khu vực, nhóm thu nhập), 9 cột chỉ số gốc (Bảng~\ref{tab:indicators}) và 4 cột phái sinh (các chỉ số chuẩn hoá theo gốc năm 2000 và tỷ trọng phát thải so với thế giới).
+
+\begin{table}[H]
+    \centering
+    \caption{Chín chỉ số gốc trong dataset phân tích và mục tiêu sử dụng}
+    \label{tab:indicators}
+    \begin{tabularx}{\textwidth}{l l L c}
+        \toprule
+        \textbf{Cột} & \textbf{Mã WDI} & \textbf{Đơn vị} & \textbf{MT} \\
+        \midrule
+        \texttt{co2\_total\_mt}        & EN.GHG.CO2.MT.CE.AR5 & Mt CO\textsubscript{2}eq            & MT1 \\
+        \texttt{co2\_per\_capita}      & EN.GHG.CO2.PC.CE.AR5 & tấn CO\textsubscript{2}eq/người     & MT1, MT2 \\
+        \texttt{carbon\_intensity\_gdp}& EN.GHG.CO2.RT.GDP.KD & kg CO\textsubscript{2}eq/USD (GDP)  & MT3 \\
+        \texttt{renewable\_share}      & EG.FEC.RNEW.ZS       & \%                                  & MT4 \\
+        \texttt{renewable\_elec}       & EG.ELC.RNEW.ZS       & \%                                  & MT4 \\
+        \texttt{energy\_per\_capita}   & EG.USE.PCAP.KG.OE    & kg dầu quy đổi/người                & MT4 \\
+        \texttt{gdp\_per\_capita}      & NY.GDP.PCAP.CD       & USD hiện hành                       & MT2, MT3 \\
+        \texttt{gdp\_growth}           & NY.GDP.MKTP.KD.ZG    & \% / năm                            & MT3 \\
+        \texttt{population}            & SP.POP.TOTL          & người                               & MT1 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Dataset phủ 190 quốc gia, 7 khu vực, 4 nhóm thu nhập, cùng hai mã tham chiếu World và OECD (Bảng~\ref{tab:entity}). Cấu trúc \texttt{entity\_level} cho phép lọc đúng cấp khi phân tích, tránh trùng đếm: dùng \texttt{map\_eligible = TRUE} cho bản đồ, \texttt{entity\_level = "Country/Region/Income Group"} tương ứng cho từng loại so sánh.
+
+\begin{table}[H]
+    \centering
+    \caption{Độ phủ entity trong dataset cuối}
+    \label{tab:entity}
+    \begin{tabularx}{\textwidth}{L c c}
+        \toprule
+        \textbf{Cấp entity} & \textbf{Số entity} & \textbf{Số dòng} \\
+        \midrule
+        Country      & 190 & 3.990 \\
+        Region       & 7   & 147 \\
+        Income Group & 4   & 84 \\
+        World        & 1   & 21 \\
+        OECD         & 1   & 21 \\
+        \midrule
+        \textbf{Tổng} & \textbf{203} & \textbf{4.263} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Về chất lượng dữ liệu trong dataset cuối (xét trên 3.990 dòng cấp Country), phần lớn chỉ số có tỷ lệ khuyết thấp dưới 4\%. Ngoại lệ đáng kể là \texttt{energy\_per\_capita} với 20,8\% khuyết, do 16 quốc gia (chủ yếu là đảo quốc nhỏ và quốc gia kém phát triển) không có dữ liệu năng lượng trong toàn giai đoạn. Hai chỉ số \texttt{co2\_total\_mt} và \texttt{co2\_per\_capita} cùng khuyết 2,1\% mang tính cấu trúc, tập trung ở bốn thực thể có thay đổi lãnh thổ (Montenegro, Serbia tách năm 2006; Nam Sudan độc lập năm 2011; lãnh thổ Palestine). Các khuyết còn lại phần lớn là tản mạn do độ trễ báo cáo. Đặc điểm này được lưu ý khi nhận xét ở từng mục tiêu phân tích (Mục~4).
+
+\pagebreak
