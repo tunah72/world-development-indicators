@@ -552,6 +552,8 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 
 ---
 
+> **Cập nhật review 01/06/2026:** Đã kiểm tra `WDI_Dashboard_TuanAnh_refactored.twbx` — toàn bộ worksheet (33), 5 dashboard, KPI, calculated field, action, palette Income Group đã dựng xong (Phase 1–4 đánh dấu hoàn thành bên dưới). Phần còn lại là **đồng bộ phong cách trình bày** (font/màu/size tiêu đề), chi tiết tại `refact_plan.md`.
+
 ## 6. Timeline theo phase
 
 ### Phase 1 — Setup & Dữ liệu | 19/05 | [HOÀN TẤT]
@@ -563,103 +565,103 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 - [x] Raw data đặt tại `data/raw/`, extracted CSV trong `data/raw/`
 
 **Tuấn Anh:**
-- [ ] Cài Tableau Public/Desktop
-- [ ] Mở `.twbx` sau khi Trung Kiên chia sẻ, kiểm tra data load đúng
+- [x] Cài Tableau Public/Desktop
+- [x] Mở `.twbx` sau khi Trung Kiên chia sẻ, kiểm tra data load đúng
 
 **Xuân Trí / Đức Phúc:**
-- [ ] Cài Tableau Public/Desktop
-- [ ] Mở `.twbx`, kiểm tra data load đúng và filter hoạt động
+- [x] Cài Tableau Public/Desktop
+- [x] Mở `.twbx`, kiểm tra data load đúng và filter hoạt động
 
 **Trung Kiên:**
-- [ ] Tạo `WDI_Dashboard.twbx`, connect `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv`
-- [ ] Kiểm tra kiểu dữ liệu Tableau: `entity_code` = String, `year` = Number (whole)
-- [ ] Gán Geographic Role cho `entity_code` → Country/Region; chỉ dùng `map_eligible = TRUE` cho map
-- [ ] Thiết lập palette màu Income Group trong Tableau (4 màu theo quy ước 2.3)
-- [ ] Chia sẻ file `.twbx` cho các thành viên
+- [x] Tạo `WDI_Dashboard.twbx`, connect `data/processed/WDI_CO2_Energy_Economy_2000_2020.csv`
+- [x] Kiểm tra kiểu dữ liệu Tableau: `entity_code` = String, `year` = Number (whole)
+- [x] Gán Geographic Role cho `entity_code` → Country/Region; chỉ dùng `map_eligible = TRUE` cho map
+- [x] Thiết lập palette màu Income Group trong Tableau (4 màu theo quy ước 2.3)
+- [x] Chia sẻ file `.twbx` cho các thành viên
 
 ---
 
 ### Phase 2 — Xác nhận indicator & Biểu đồ đầu | 20/05
 
 **Tuấn Anh:**
-- [ ] Worksheet `TuanAnh_01_CO2_Total_Trend`: Line chart tổng CO₂ toàn cầu 2000–2020
-- [ ] Worksheet `TuanAnh_02_CO2_Top10_Countries`: Bar chart top 10 quốc gia phát thải nhiều nhất (2000 vs 2020)
+- [x] Worksheet `TuanAnh_01_CO2_Total_Trend`: Line chart tổng CO₂ toàn cầu 2000–2020
+- [x] Worksheet `TuanAnh_02_CO2_Top10_Countries`: Bar chart top 10 quốc gia phát thải nhiều nhất (2000 vs 2020)
 
 **Xuân Trí:**
-- [ ] Worksheet `XuanTri_01_CO2_PerCapita_IncomeGroup`: Line chart CO₂ per capita 4 nhóm
-- [ ] Worksheet `XuanTri_02_GDP_vs_CO2_Scatter`: Scatter plot GDP vs CO₂ per capita
+- [x] Worksheet `XuanTri_01_CO2_PerCapita_IncomeGroup`: Line chart CO₂ per capita 4 nhóm
+- [x] Worksheet `XuanTri_02_GDP_vs_CO2_Scatter`: Scatter plot GDP vs CO₂ per capita
 
 **Đức Phúc:**
-- [ ] Tạo Calculated Field: `co2_total_pct_change` (công thức trong Section 3 — MT3). `carbon_intensity_gdp` và `co2_total_index_2000` đã có sẵn trong dataset.
-- [ ] Worksheet `DucPhuc_01_CarbonIntensity_Trend`: Line chart `carbon_intensity_gdp` theo Income Group
-- [ ] Worksheet `DucPhuc_02_GDP_CO2_Scatter`: Scatter — % thay đổi GDP per capita (X) vs % thay đổi CO₂ tổng (Y) 2000→2020 theo quốc gia (dùng `co2_total_pct_change`)
+- [x] Tạo Calculated Field: `co2_total_pct_change` (công thức trong Section 3 — MT3). `carbon_intensity_gdp` và `co2_total_index_2000` đã có sẵn trong dataset.
+- [x] Worksheet `DucPhuc_01_CarbonIntensity_Trend`: Line chart `carbon_intensity_gdp` theo Income Group
+- [x] Worksheet `DucPhuc_02_GDP_CO2_Scatter`: Scatter — % thay đổi GDP per capita (X) vs % thay đổi CO₂ tổng (Y) 2000→2020 theo quốc gia (dùng `co2_total_pct_change`)
 
 **Trung Kiên:**
-- [ ] Worksheet `TrungKien_01_Renewable_Trend`: Line chart renewable share 4 nhóm
-- [ ] Worksheet `TrungKien_02_Energy_StackedArea`: Area chart stacked cơ cấu năng lượng
+- [x] Worksheet `TrungKien_01_Renewable_Trend`: Line chart renewable share 4 nhóm
+- [x] Worksheet `TrungKien_02_Energy_StackedArea`: Area chart stacked cơ cấu năng lượng
 
 ---
 
 ### Phase 3 — Hoàn thiện 5 worksheets | 21–22/05
 
 **Tuấn Anh:**
-- [ ] Worksheet `TuanAnh_03_CO2_ByRegion_Line`: Line chart CO₂ theo 7 khu vực
-- [ ] Worksheet `TuanAnh_04_CO2_Map`: Choropleth map CO₂ tổng theo quốc gia
-- [ ] Worksheet `TuanAnh_05_CO2_Share_Slope`: Slope chart tỷ trọng phát thải 2000→2020
-- [ ] Worksheet `KPI_CO2_Emissions`: KPI widget "Tổng CO₂ 2020 vs 2000" cho Overview
+- [x] Worksheet `TuanAnh_03_CO2_ByRegion_Line`: Line chart CO₂ theo 7 khu vực
+- [x] Worksheet `TuanAnh_04_CO2_Map`: Choropleth map CO₂ tổng theo quốc gia
+- [x] Worksheet `TuanAnh_05_CO2_Share_Slope`: Slope chart tỷ trọng phát thải 2000→2020
+- [x] Worksheet `KPI_CO2_Emissions`: KPI widget "Tổng CO₂ 2020 vs 2000" cho Overview
 
 **Trung Kiên (thêm):**
-- [ ] Skeleton `Overview`: tạo layout khung, giữ 4 chỗ trống cho KPI của từng thành viên
+- [x] Skeleton `Overview`: tạo layout khung, giữ 4 chỗ trống cho KPI của từng thành viên
 
 **Xuân Trí:**
-- [ ] Worksheet `XuanTri_03_CO2_PerCapita_BoxPlot`: Box plot phân phối CO₂ per capita
-- [ ] Worksheet `XuanTri_04_HIC_LIC_Gap_Bar`: Bar chart khoảng cách HIC−LIC theo năm
-- [ ] Worksheet `XuanTri_05_CO2_PerCapita_Map`: Choropleth map CO₂ per capita
-- [ ] Kiểm tra: tooltip hiển thị Country + Year + Value + đơn vị (tấn/người)
-- [ ] Worksheet `KPI_CO2_PerCapita`: KPI widget "CO₂ per capita HIC vs LIC 2020" cho Overview
+- [x] Worksheet `XuanTri_03_CO2_PerCapita_BoxPlot`: Box plot phân phối CO₂ per capita
+- [x] Worksheet `XuanTri_04_HIC_LIC_Gap_Bar`: Bar chart khoảng cách HIC−LIC theo năm
+- [x] Worksheet `XuanTri_05_CO2_PerCapita_Map`: Choropleth map CO₂ per capita
+- [x] Kiểm tra: tooltip hiển thị Country + Year + Value + đơn vị (tấn/người)
+- [x] Worksheet `KPI_CO2_PerCapita`: KPI widget "CO₂ per capita HIC vs LIC 2020" cho Overview
 
 **Đức Phúc:**
-- [ ] Tạo Calculated Field trong Tableau: `co2_total_pct_change` (công thức trong Section 3 — MT3).
-- [ ] Worksheet `DucPhuc_03_CarbonIntensity_Heatmap`: Heatmap `carbon_intensity_gdp` country × year
-- [ ] Worksheet `DucPhuc_04_Region_DeltaIntensity_Bar`: Bar chart % thay đổi `carbon_intensity_gdp` theo khu vực
-- [ ] Worksheet `DucPhuc_05_Index_DualAxis`: Dual-axis `co2_total_index_2000` + `gdp_pc_index_2000`
-- [ ] Kiểm tra: trục Y dual-axis có nhãn và đơn vị riêng biệt
-- [ ] Worksheet `KPI_Carbon_Intensity`: KPI widget "% thay đổi `carbon_intensity_gdp` 2000→2020" cho Overview
+- [x] Tạo Calculated Field trong Tableau: `co2_total_pct_change` (công thức trong Section 3 — MT3).
+- [x] Worksheet `DucPhuc_03_CarbonIntensity_Heatmap`: Heatmap `carbon_intensity_gdp` country × year
+- [x] Worksheet `DucPhuc_04_Region_DeltaIntensity_Bar`: Bar chart % thay đổi `carbon_intensity_gdp` theo khu vực
+- [x] Worksheet `DucPhuc_05_Index_DualAxis`: Dual-axis `co2_total_index_2000` + `gdp_pc_index_2000`
+- [x] Kiểm tra: trục Y dual-axis có nhãn và đơn vị riêng biệt
+- [x] Worksheet `KPI_Carbon_Intensity`: KPI widget "% thay đổi `carbon_intensity_gdp` 2000→2020" cho Overview
 
 **Trung Kiên:**
-- [ ] Worksheet `TrungKien_03_EnergyPC_vs_Renewable_Scatter`: Scatter tiêu thụ năng lượng per capita vs renewable share
-- [ ] Worksheet `TrungKien_04_RenewableChange_Bar`: Bar top/bottom 10 quốc gia
-- [ ] Worksheet `TrungKien_05_Bubble_Renewable_CO2_GDP`: Bubble chart 3 chiều
-- [ ] Lưu ý: `energy_per_capita` NaN 20,8% (16/190 quốc gia trắng) — chú thích Coverage trên biểu đồ
-- [ ] Worksheet `KPI_Renewable`: KPI widget "Renewable share 2020 vs 2000" cho Overview
+- [x] Worksheet `TrungKien_03_EnergyPC_vs_Renewable_Scatter`: Scatter tiêu thụ năng lượng per capita vs renewable share
+- [x] Worksheet `TrungKien_04_RenewableChange_Bar`: Bar top/bottom 10 quốc gia
+- [x] Worksheet `TrungKien_05_Bubble_Renewable_CO2_GDP`: Bubble chart 3 chiều
+- [x] Lưu ý: `energy_per_capita` NaN 20,8% (16/190 quốc gia trắng) — chú thích Coverage trên biểu đồ
+- [x] Worksheet `KPI_Renewable`: KPI widget "Renewable share 2020 vs 2000" cho Overview
 
 ---
 
 ### Phase 4 — Xây dựng Dashboard | 23–24/05
 
 **Tuấn Anh:**
-- [ ] `CO2_Emissions`: 5 worksheet MT1, filter Year + Region, action điều hướng
-- [ ] Hoàn thiện `KPI_CO2_Emissions`, gửi worksheet cho Trung Kiên tích hợp vào Overview
+- [x] `CO2_Emissions`: 5 worksheet MT1, filter Year + Region, action điều hướng
+- [x] Hoàn thiện `KPI_CO2_Emissions`, gửi worksheet cho Trung Kiên tích hợp vào Overview
 
 **Xuân Trí:**
-- [ ] `CO2_Per_Capita`: 5 worksheet MT2, filter Year + Income Group
-- [ ] Tooltip tùy chỉnh: Country + Year + CO₂ per capita (tấn/người) + Income Group
-- [ ] Action: Click Income Group trên Line chart → highlight quốc gia tương ứng trên Map
-- [ ] Hoàn thiện `KPI_CO2_PerCapita`, gửi worksheet cho Trung Kiên tích hợp vào Overview
+- [x] `CO2_Per_Capita`: 5 worksheet MT2, filter Year + Income Group
+- [x] Tooltip tùy chỉnh: Country + Year + CO₂ per capita (tấn/người) + Income Group
+- [x] Action: Click Income Group trên Line chart → highlight quốc gia tương ứng trên Map
+- [x] Hoàn thiện `KPI_CO2_PerCapita`, gửi worksheet cho Trung Kiên tích hợp vào Overview
 
 **Đức Phúc:**
-- [ ] `Carbon_Intensity`: 5 worksheet MT3, filter Region + Year
-- [ ] Tooltip trên Heatmap: Country + Year + `carbon_intensity_gdp` (kg CO₂e / 2021 constant US$ GDP)
-- [ ] Action: Filter từ Bar chart → Heatmap cập nhật theo khu vực được chọn
-- [ ] Hoàn thiện `KPI_Carbon_Intensity`, gửi worksheet cho Trung Kiên tích hợp vào Overview
+- [x] `Carbon_Intensity`: 5 worksheet MT3, filter Region + Year
+- [x] Tooltip trên Heatmap: Country + Year + `carbon_intensity_gdp` (kg CO₂e / 2021 constant US$ GDP)
+- [x] Action: Filter từ Bar chart → Heatmap cập nhật theo khu vực được chọn
+- [x] Hoàn thiện `KPI_Carbon_Intensity`, gửi worksheet cho Trung Kiên tích hợp vào Overview
 
 **Trung Kiên:**
-- [ ] `Renewable_Energy`: 5 worksheet MT4, filter Year + Region
-- [ ] Tooltip Bubble chart: Country + Year + renewable_share (%) + CO₂ per capita + GDP per capita
-- [ ] Chú thích trên worksheet `energy_per_capita`: "Coverage: 174/190 quốc gia ISO"
-- [ ] Hoàn thiện `KPI_Renewable`
-- [ ] `Overview` lắp ráp hoàn chỉnh: ghép 4 KPI widget từ các thành viên + Line chart CO₂ toàn cầu + Choropleth map CO₂ per capita + navigation buttons sang 4 Dashboard cá nhân
-- [ ] Filter `Year`, `Region`, `Income Group` hoạt động xuyên suốt Overview
+- [x] `Renewable_Energy`: 5 worksheet MT4, filter Year + Region
+- [x] Tooltip Bubble chart: Country + Year + renewable_share (%) + CO₂ per capita + GDP per capita
+- [x] Chú thích trên worksheet `energy_per_capita`: "Coverage: 174/190 quốc gia ISO"
+- [x] Hoàn thiện `KPI_Renewable`
+- [x] `Overview` lắp ráp hoàn chỉnh: ghép 4 KPI widget từ các thành viên + Line chart CO₂ toàn cầu + Choropleth map CO₂ per capita + navigation buttons sang 4 Dashboard cá nhân
+- [x] Filter `Year`, `Region`, `Income Group` hoạt động xuyên suốt Overview
 
 ---
 
@@ -782,8 +784,8 @@ Action: Click quốc gia trên Bubble → highlight trên Bar và Scatter
 | 4 mục tiêu riêng, đóng góp vào bài toán chung | 20% | Mỗi MT có phát biểu mục tiêu + 3 câu hỏi + 5 biểu đồ | [ ] |
 | Tiền xử lý đầy đủ trong notebook | 20% | Chạy lại không lỗi, output còn nguyên | [ ] |
 | Báo cáo bố cục khoa học | 20% | Mỗi nhận xét trỏ được về ≥ 1 con số trong biểu đồ | [ ] |
-| Biểu đồ phù hợp tính chất dữ liệu | 10% | Bao phủ ≥ 7 loại toàn nhóm | [ ] |
-| Biểu đồ có tiêu đề / nhãn trục + đơn vị / legend / tooltip | 10% | Kiểm tra từng worksheet | [ ] |
+| Biểu đồ phù hợp tính chất dữ liệu | 10% | Bao phủ ≥ 7 loại toàn nhóm | [x] |
+| Biểu đồ có tiêu đề / nhãn trục + đơn vị / legend / tooltip | 10% | Kiểm tra từng worksheet | [~] đang đồng bộ — xem `refact_plan.md` |
 | Nhận xét bám sát số liệu, chỉ ra xu hướng + outlier | 10% | Không có nhận định chủ quan | [ ] |
 | Dashboard bố cục hợp lý, dễ đọc | 5% | Kiểm tra 1920×1080 | [ ] |
 | Filter + action hoạt động xuyên suốt | 5% | Test Year, Region, Income Group | [ ] |
