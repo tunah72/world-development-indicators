@@ -1,5 +1,13 @@
 \section{Phụ lục}
 
+\subsection{Mã nguồn và Video trình bày}
+\subsection{Source code và Demo}
+\begin{itemize}
+    \item Link Dataset: \href{https://databank.worldbank.org/data/download/WDI_CSV.zip}{World Bank}
+    \item Link Source code: \href{https://github.com/tunah72/world-development-indicators}{Github}
+    \item Link Demo: \href{https://drive.google.com/drive/folders/1y6I8LarorTPOAjccBVfmc9r7WtJKev99?usp=sharing}{Google Drive}
+\end{itemize}
+
 \subsection{Tệp dữ liệu, notebook và workbook}
 
 \begin{table}[H]
@@ -10,8 +18,8 @@
         \toprule
         \textbf{Tệp} & \textbf{Vai trò} \\
         \midrule
-        \texttt{notebooks/WDI\_EDA.ipynb} & Notebook Python dùng để khám phá dữ liệu, tiền xử lý và tạo dataset Tableau-ready. \\
-        \texttt{data/processed/WDI\_CO2\_Energy\_Economy\_2000\_2020.csv} & Dataset chính dùng trong Tableau, gồm 4.263 dòng và 23 cột. \\
+        \texttt{WDI\_EDA.ipynb} & Notebook Python dùng để khám phá dữ liệu, tiền xử lý và tạo dataset Tableau-ready. \\
+        \texttt{WDI\_CO2\_Energy\_Economy\_2000\_2020.csv} & Dataset chính dùng trong Tableau, gồm 4.263 dòng và 23 cột. \\
         \texttt{Dashboard.twbx} & Tableau Packaged Workbook chứa data source, worksheet, dashboard và tương tác. \\
         \bottomrule
     \end{tabularx}
@@ -34,24 +42,4 @@
     \end{tabularx}
 \end{table}
 
-\subsection{Quy tắc lọc entity trong Tableau}
 
-\begin{table}[H]
-    \centering
-    \caption{Filter chuẩn theo mục đích phân tích.}
-    \label{tab:tableau_filters}
-    \begin{tabularx}{\textwidth}{L L}
-        \toprule
-        \textbf{Mục đích} & \textbf{Filter} \\
-        \midrule
-        Bản đồ quốc gia & \texttt{map\_eligible = TRUE} \\
-        So sánh quốc gia hoặc scatter country-level & \texttt{entity\_level = "Country"} \\
-        So sánh khu vực World Bank & \texttt{entity\_level = "Region"} \\
-        So sánh nhóm thu nhập & \texttt{entity\_level = "Income Group"} \\
-        Baseline toàn cầu & \texttt{entity\_code = "WLD"} \\
-        OECD & \texttt{entity\_level = "OECD"} \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-\subsection{Mã nguồn và Video trình bày}
