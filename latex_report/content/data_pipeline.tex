@@ -1,120 +1,228 @@
 %================================================
-% 3. QUY TRÌNH DỮ LIỆU
+% 3. QUY TRINH DU LIEU
 %================================================
 \section{Quy trình dữ liệu}
 
-Toàn bộ quy trình thu thập và tiền xử lý được thực hiện bằng Python (pandas, NumPy) trong notebook \texttt{notebooks/WDI\_EDA.ipynb}. Các số liệu trong mục này đều có thể kiểm chứng bằng cách chạy lại notebook.
+Toàn bộ quy trình khám phá và tiền xử lý dữ liệu được thực hiện bằng Python trong notebook \texttt{notebooks/WDI\_EDA.ipynb}. Các bảng trong mục này được tổng hợp từ notebook và từ dataset sau tiền xử lý.
 
 \subsection{Thu thập dữ liệu}
 
-Dữ liệu được tải trực tiếp từ kho công khai của Ngân hàng Thế giới\footnote{\url{https://databank.worldbank.org/data/download/WDI_CSV.zip}}. File chính \texttt{WDICSV.csv} (187 MB) ở định dạng \textit{wide} (mỗi năm là một cột), gồm 395.276 dòng $\times$ 70 cột (4 cột mô tả và 66 cột năm, 1960--2025).
+Dữ liệu được tải từ kho World Development Indicators của World Bank\footnote{\url{https://databank.worldbank.org/data/download/WDI_CSV.zip}}~\cite{worldbank_wdi}, phiên bản tải ngày 09/04/2026. Bộ dữ liệu gốc gồm file chính \texttt{WDICSV.csv} và hai file metadata \texttt{WDISeries.csv}, \texttt{WDICountry.csv}. File \texttt{WDICSV.csv} ở dạng wide format, trong đó mỗi năm là một cột.
 
-Mỗi mã quốc gia trong dữ liệu được phân thành ba loại (Hình~\ref{fig:country_types}): 217 mã \textit{ISO Country} (81,6\%) là quốc gia/vùng lãnh thổ thực; 48 mã \textit{WB Aggregate} (18,0\%) là các nhóm tổng hợp theo khu vực và nhóm thu nhập do World Bank tính sẵn; và 1 mã không phân loại. Việc phân biệt hai loại này là điều kiện bắt buộc trước khi phân tích, vì WB Aggregate đã bao gộp các quốc gia thành viên; gộp chung ISO Country và WB Aggregate trong cùng một phép tổng hợp sẽ gây trùng đếm (\textit{double-counting}).
-
-\begin{figure}[H]
+\begin{table}[!htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{eda_country_types.png}
-    \caption{Phân loại 266 mã quốc gia trong dữ liệu gốc. Nguồn: nhóm thực hiện từ dữ liệu WDI.}
-    \label{fig:country_types}
-\end{figure}
+    \caption{Cấu trúc dữ liệu WDI gốc.}
+    \label{tab:raw_structure}
+    \begin{tabularx}{0.85\textwidth}{L r}
+        \toprule
+        \textbf{Thuộc tính} & \textbf{Giá trị} \\
+        \midrule
+        Số dòng & 395.276 \\
+        Số cột & 70 \\
+        Cột mô tả & 4 \\
+        Cột năm & 66 \\
+        Giai đoạn & 1960--2025 \\
+        Số mã entity & 266 \\
+        Số mã chỉ số & 1.486 \\
+        Kích thước file chính & 187 MB \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-\subsection{Tiền xử lý dữ liệu}
+Trong dữ liệu WDI, không phải mọi mã entity đều là quốc gia riêng lẻ. Notebook phân loại 266 mã thành 217 mã ISO Country, 48 mã WB Aggregate và 1 mã không phân loại. WB Aggregate là các nhóm tổng hợp do World Bank tính sẵn, ví dụ World, nhóm thu nhập hoặc khu vực. Vì vậy, báo cáo luôn phân biệt \texttt{Country} và \texttt{WB Aggregate}; nếu cộng hoặc lấy trung bình đồng thời cả hai cấp dữ liệu, kết quả sẽ bị trùng đếm.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{eda/eda_country_types.png}
+    \caption{Phân loại các mã entity trong dữ liệu WDI gốc.}
+    \label{fig:pipeline_country_types}
+\end{figure}
+\FloatBarrier
+
+\subsection{Khảo sát chất lượng dữ liệu}
 \label{subsec:tienxuly}
 
-\textbf{Khảo sát chất lượng dữ liệu.} Toàn bộ dataset gốc có tỷ lệ ô khuyết (NaN) là 65,9\%. Tỷ lệ này biến thiên mạnh theo năm (Hình~\ref{fig:quality}, trái): thấp nhất ở năm 2015 (42,6\%) và tăng vọt ở các năm gần đây (94,3\% năm 2025), phù hợp với độ trễ báo cáo của số liệu kinh tế--xã hội. Xét theo từng chỉ số, phân phối tỷ lệ khuyết có hai đỉnh rõ rệt --- một nhóm lớn gần 100\% NaN (chỉ số gần như không có dữ liệu) và một nhóm có độ phủ cao; chỉ 354/1.486 chỉ số đạt ngưỡng khuyết dưới 50\%. Xét theo chủ đề (Hình~\ref{fig:quality}, phải), \textbf{Environment} là nhóm có tỷ lệ chỉ số đạt ngưỡng tốt cao nhất (45\%), củng cố lựa chọn chủ đề ở Mục~2.1.
+Dữ liệu gốc có tỷ lệ khuyết cao vì WDI bao phủ rất nhiều chỉ số trong thời gian dài. Tổng tỷ lệ NaN trên toàn bộ ma trận dữ liệu là 65,9\%. Mức thiếu thấp nhất xuất hiện ở năm 2015 với 42,6\%, trong khi năm 2025 thiếu 94,3\% do dữ liệu trong file tải chưa đầy đủ cho các năm gần cuối chuỗi. Theo từng chỉ số, chỉ 354/1.486 chỉ số đạt ngưỡng missing dưới 50\%.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \begin{subfigure}[t]{0.49\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{eda_missing_by_year.png}
-        \caption{Tỷ lệ khuyết theo năm}
-        \label{fig:missing_year}
+        \includegraphics[width=\textwidth]{eda/eda_missing_by_year.png}
+        \caption{Tỷ lệ missing theo năm.}
+        \label{fig:pipeline_missing_year}
     \end{subfigure}
     \hfill
     \begin{subfigure}[t]{0.49\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{eda_indicator_usability_by_topic.png}
-        \caption{Tỷ lệ chỉ số đạt ngưỡng tốt theo chủ đề}
-        \label{fig:usability}
+        \includegraphics[width=\textwidth]{eda/eda_indicator_usability_by_topic.png}
+        \caption{Tỷ lệ chỉ số đạt ngưỡng tốt theo chủ đề.}
+        \label{fig:pipeline_topic_quality}
     \end{subfigure}
-    \caption{Khảo sát chất lượng dữ liệu WDI. Nguồn: nhóm thực hiện từ dữ liệu WDI.}
-    \label{fig:quality}
+    \caption{Căn cứ trực quan cho quyết định chọn giai đoạn 2000--2020 và chủ đề Environment.}
+    \label{fig:pipeline_quality}
 \end{figure}
+\FloatBarrier
 
-\textbf{Quyết định lọc.} Dựa trên khảo sát trên, nhóm áp dụng ba bộ lọc:
-\begin{itemize}[leftmargin=*, noitemsep]
-    \item \textit{Thời gian:} giữ giai đoạn 2000--2020 (21 năm) --- thập kỷ 2000s và 2010s có mật độ dữ liệu hợp lệ cao nhất (lần lượt 1,57 và 1,73 triệu data points), trong khi giai đoạn trước 2000 và sau 2020 có tỷ lệ khuyết cao.
-    \item \textit{Chỉ số:} giữ các chỉ số có tỷ lệ khuyết dưới 50\% $\rightarrow$ còn 354/1.486 chỉ số.
-    \item \textit{Quốc gia:} giữ các quốc gia có độ phủ từ 50\% trở lên $\rightarrow$ còn 190/217 ISO Country (27 mã bị loại chủ yếu là đảo quốc nhỏ và lãnh thổ phụ thuộc).
-\end{itemize}
-
-Bảng~\ref{tab:scenarios} so sánh các kịch bản ngưỡng lọc đã đánh giá. Cấu hình được chọn (khuyết $<50\%$ và độ phủ $\geq 50\%$) cân bằng giữa chất lượng và phạm vi: đủ chỉ số bao phủ bốn mục tiêu và đủ số quốc gia để vẽ bản đồ choropleth có ý nghĩa.
-
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
-    \caption{So sánh các kịch bản ngưỡng lọc dữ liệu}
-    \label{tab:scenarios}
-    \begin{tabularx}{\textwidth}{L c c c c c}
+    \caption{Tóm tắt kết quả khảo sát chất lượng dữ liệu gốc.}
+    \label{tab:data_quality}
+    \begin{tabularx}{\textwidth}{L r L}
         \toprule
-        \textbf{Kịch bản} & \textbf{Ngưỡng chỉ số} & \textbf{Ngưỡng quốc gia} & \textbf{Số dòng} & \textbf{Chỉ số} & \textbf{Quốc gia} \\
+        \textbf{Khía cạnh} & \textbf{Giá trị} & \textbf{Ý nghĩa đối với phân tích} \\
         \midrule
-        Lỏng nhất            & $<80\%$ & $\geq 20\%$ & $\sim$3,67M & $\sim$800 & $\sim$220 \\
-        \textbf{Đã chọn}     & $\mathbf{<50\%}$ & $\mathbf{\geq 50\%}$ & \textbf{1,31M} & \textbf{354} & \textbf{190} \\
-        Chặt hơn             & $<30\%$ & $\geq 70\%$ & $\sim$0,5M  & $\sim$150 & $\sim$150 \\
-        Khắt khe nhất        & $<20\%$ & $\geq 80\%$ & $\sim$0,09M & 85 & 53 \\
+        NaN toàn bộ dataset & 65,9\% & Cần lọc chỉ số, quốc gia và giai đoạn trước khi trực quan hóa. \\
+        Năm có ít NaN nhất & 2015 -- 42,6\% & Giai đoạn giữa thập niên 2010 có độ phủ tốt. \\
+        Năm có nhiều NaN nhất & 2025 -- 94,3\% & Không dùng giai đoạn 2021--2025 trong phân tích chính. \\
+        Chỉ số missing $<50\%$ & 354/1.486 & Chỉ một phần nhỏ chỉ số có độ phủ đủ tốt. \\
+        Chủ đề Environment & 65/144 chỉ số tốt & Là chủ đề có tỷ lệ chỉ số đạt ngưỡng tốt cao nhất, phù hợp với bài toán CO\textsubscript{2} và năng lượng. \\
+        ISO Country đủ coverage & 190/217 & Đủ phạm vi để phân tích quốc gia và bản đồ. \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-Với phần NaN còn lại trong dataset cuối, nhóm \textbf{giữ nguyên, không nội suy}, vì phần lớn là khuyết cấu trúc (do thay đổi lãnh thổ hoặc nguồn không thu thập) chứ không phải lỗi ngẫu nhiên; Tableau xử lý giá trị khuyết một cách tự nhiên trên từng loại biểu đồ.
+\subsection{Quyết định tiền xử lý}
 
-\subsection{Mô tả dữ liệu sau Tiền xử lý}
+Từ kết quả khảo sát, nhóm áp dụng các quyết định tiền xử lý trong Bảng~\ref{tab:preprocess_decisions}. Các quyết định này nhằm cân bằng giữa độ phủ dữ liệu, phạm vi quốc gia và khả năng trực quan hóa bằng Tableau.
 
-Kết quả tiền xử lý là dataset phân tích \texttt{WDI\_CO2\_Energy\_Economy\_2000\_2020.csv} ở định dạng wide, gồm \textbf{4.263 dòng $\times$ 23 cột} (mỗi dòng là một entity trong một năm). 23 cột chia thành ba nhóm: 10 cột metadata/điều khiển hiển thị (mã, tên, cấp entity, cờ \texttt{map\_eligible}, khu vực, nhóm thu nhập), 9 cột chỉ số gốc (Bảng~\ref{tab:indicators}) và 4 cột phái sinh (các chỉ số chuẩn hoá theo gốc năm 2000 và tỷ trọng phát thải so với thế giới).
-
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
-    \caption{Chín chỉ số gốc trong dataset phân tích và mục tiêu sử dụng}
-    \label{tab:indicators}
-    \begin{tabularx}{\textwidth}{l l L c}
+    \caption{Các quyết định tiền xử lý chính.}
+    \label{tab:preprocess_decisions}
+    \small
+    \begin{tabularx}{\textwidth}{L L L}
         \toprule
-        \textbf{Cột} & \textbf{Mã WDI} & \textbf{Đơn vị} & \textbf{MT} \\
+        \textbf{Quyết định} & \textbf{Nội dung} & \textbf{Lý do} \\
         \midrule
-        \texttt{co2\_total\_mt}        & EN.GHG.CO2.MT.CE.AR5 & Mt CO\textsubscript{2}eq            & MT1 \\
-        \texttt{co2\_per\_capita}      & EN.GHG.CO2.PC.CE.AR5 & tấn CO\textsubscript{2}eq/người     & MT1, MT2 \\
-        \texttt{carbon\_intensity\_gdp}& EN.GHG.CO2.RT.GDP.KD & kg CO\textsubscript{2}eq/USD (GDP)  & MT3 \\
-        \texttt{renewable\_share}      & EG.FEC.RNEW.ZS       & \%                                  & MT4 \\
-        \texttt{renewable\_elec}       & EG.ELC.RNEW.ZS       & \%                                  & MT4 \\
-        \texttt{energy\_per\_capita}   & EG.USE.PCAP.KG.OE    & kg dầu quy đổi/người                & MT4 \\
-        \texttt{gdp\_per\_capita}      & NY.GDP.PCAP.CD       & USD hiện hành                       & MT2, MT3 \\
-        \texttt{gdp\_growth}           & NY.GDP.MKTP.KD.ZG    & \% / năm                            & MT3 \\
-        \texttt{population}            & SP.POP.TOTL          & người                               & MT1 \\
+        Lọc thời gian & Giữ 2000--2020 & Giai đoạn có độ phủ tốt và ổn định hơn, tránh missing cao sau 2020. \\
+        Lọc quốc gia & Giữ 190/217 ISO Country có coverage đủ tốt & Đảm bảo bản đồ và phân tích quốc gia có đủ dữ liệu. \\
+        Giữ WB Aggregate & Giữ World, 4 nhóm thu nhập, 7 khu vực và OECD & Phục vụ so sánh toàn cầu, khu vực và nhóm thu nhập bằng số liệu tổng hợp sẵn của World Bank. \\
+        Chọn chỉ số & Giữ nhóm chỉ số CO\textsubscript{2}, năng lượng, GDP và dân số & Phù hợp với câu hỏi phân tích và có độ phủ dữ liệu chấp nhận được trong 2000--2020. \\
+        Xử lý missing & Giữ NaN, không nội suy & Tránh tạo số liệu giả ở các trường hợp khuyết cấu trúc hoặc nguồn không thu thập. \\
+        Chuẩn hóa dạng dữ liệu & Tạo dataset 1 dòng = 1 entity x 1 năm & Phù hợp với Tableau và cấu trúc Dashboard. \\
+        Tạo biến phái sinh & Tạo chỉ số gốc năm 2000 và tỷ trọng CO\textsubscript{2} so với thế giới & Phục vụ so sánh biến động tương đối và cơ cấu phát thải. \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-Dataset phủ 190 quốc gia, 7 khu vực, 4 nhóm thu nhập, cùng hai mã tham chiếu World và OECD (Bảng~\ref{tab:entity}). Cấu trúc \texttt{entity\_level} cho phép lọc đúng cấp khi phân tích, tránh trùng đếm: dùng \texttt{map\_eligible = TRUE} cho bản đồ, \texttt{entity\_level = "Country/Region/Income Group"} tương ứng cho từng loại so sánh.
+Các chỉ số cuối cùng được chọn từ nhóm CO\textsubscript{2}, năng lượng, GDP và dân số. Ngoài 9 chỉ số gốc, dataset còn có 4 cột phái sinh để phục vụ so sánh theo năm gốc 2000 và tỷ trọng phát thải so với thế giới.
 
-\begin{table}[H]
+\subsection{Xử lý dữ liệu khuyết}
+
+Quyết định giữ NaN, không nội suy được áp dụng nhất quán trong dataset sau tiền xử lý. Cách xử lý này giúp tránh tạo số liệu giả trong các trường hợp khuyết cấu trúc, chẳng hạn quốc gia mới thành lập, thay đổi lãnh thổ hoặc nguồn WDI/IEA không thu thập chỉ số năng lượng cho một số quốc gia.
+
+\begin{table}[!htbp]
     \centering
-    \caption{Độ phủ entity trong dataset cuối}
+    \caption{Các cột có missing đáng chú ý trong dataset cuối ở cấp Country.}
+    \label{tab:missing_final}
+    \small
+    \begin{tabularx}{0.82\textwidth}{l r L}
+        \toprule
+        \textbf{Cột} & \textbf{NaN} & \textbf{Dạng missing} \\
+        \midrule
+        \texttt{population} & 0,0\% & Không thiếu \\
+        \texttt{co2\_total\_mt} & 2,1\% & Cấu trúc ở một số entity đặc biệt \\
+        \texttt{co2\_per\_capita} & 2,1\% & Cascade từ CO\textsubscript{2} tổng \\
+        \texttt{renewable\_share} & 0,5\% & Tản mạn \\
+        \texttt{renewable\_elec} & 3,8\% & Hỗn hợp \\
+        \texttt{energy\_per\_capita} & 20,8\% & 16 quốc gia thiếu toàn chuỗi \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Các tỷ lệ missing còn lại được giữ minh bạch trong dataset thay vì nội suy. Do đó, các Biểu đồ và Dashboard phản ánh trực tiếp phần dữ liệu có sẵn sau khi lọc phạm vi phân tích.
+
+\subsection{Dữ liệu sau tiền xử lý}
+
+Dataset cuối cùng gồm 4.263 dòng và 23 cột. Mỗi dòng biểu diễn một entity trong một năm. Nhóm dùng khái niệm \texttt{entity} thay cho \texttt{country} vì dataset bao gồm cả quốc gia thật và các mã tổng hợp của World Bank. Dataset sau xử lý được thiết kế phù hợp cho trực quan hóa bằng Tableau.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Độ phủ entity trong dataset cuối.}
     \label{tab:entity}
-    \begin{tabularx}{\textwidth}{L c c}
+    \begin{tabularx}{0.75\textwidth}{L r r}
         \toprule
         \textbf{Cấp entity} & \textbf{Số entity} & \textbf{Số dòng} \\
         \midrule
-        Country      & 190 & 3.990 \\
-        Region       & 7   & 147 \\
-        Income Group & 4   & 84 \\
-        World        & 1   & 21 \\
-        OECD         & 1   & 21 \\
+        Country & 190 & 3.990 \\
+        Region & 7 & 147 \\
+        Income Group & 4 & 84 \\
+        World & 1 & 21 \\
+        OECD & 1 & 21 \\
         \midrule
         \textbf{Tổng} & \textbf{203} & \textbf{4.263} \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-Về chất lượng dữ liệu trong dataset cuối (xét trên 3.990 dòng cấp Country), phần lớn chỉ số có tỷ lệ khuyết thấp dưới 4\%. Ngoại lệ đáng kể là \texttt{energy\_per\_capita} với 20,8\% khuyết, do 16 quốc gia (chủ yếu là đảo quốc nhỏ và quốc gia kém phát triển) không có dữ liệu năng lượng trong toàn giai đoạn. Hai chỉ số \texttt{co2\_total\_mt} và \texttt{co2\_per\_capita} cùng khuyết 2,1\% mang tính cấu trúc, tập trung ở bốn thực thể có thay đổi lãnh thổ (Montenegro, Serbia tách năm 2006; Nam Sudan độc lập năm 2011; lãnh thổ Palestine). Các khuyết còn lại phần lớn là tản mạn do độ trễ báo cáo. Đặc điểm này được lưu ý khi nhận xét ở từng mục tiêu phân tích (Mục~4).
+Dữ liệu sau xử lý gồm ba nhóm biến: nhóm metadata để nhận diện entity và cấp dữ liệu, nhóm chỉ số gốc lấy từ WDI, và nhóm biến phái sinh tính từ các chỉ số gốc. Cấu trúc này giúp Tableau đọc mỗi dòng như một quan sát theo năm, đồng thời vẫn phân biệt được quốc gia, khu vực, nhóm thu nhập và World trong các Dashboard.
 
-\pagebreak
+\subsection{Ý nghĩa các biến}
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Nhóm metadata và điều khiển Tableau.}
+    \label{tab:metadata_vars}
+    \scriptsize
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{l l l}
+        \toprule
+        \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Cách dùng} \\
+        \midrule
+        \texttt{entity\_code} & Mã định danh của quốc gia hoặc nhóm tổng hợp & Dùng để nhận diện duy nhất từng entity \\
+        \texttt{entity\_name} & Tên hiển thị của entity & Dùng trong nhãn, tooltip và bảng \\
+        \texttt{entity\_level} & Cấp dữ liệu: Country, Region, Income Group, World, OECD & Dùng để lọc đúng phạm vi phân tích \\
+        \texttt{aggregate\_type} & Loại tổng hợp nếu entity là WB Aggregate & Giúp phân biệt khu vực, nhóm thu nhập, thế giới và OECD \\
+        \texttt{year} & Năm quan sát & Dùng cho line chart, filter năm và phân tích chuỗi thời gian \\
+        \texttt{is\_country} & Cờ nhận diện quốc gia thật & Hỗ trợ kiểm soát Dashboard \\
+        \texttt{is\_wb\_aggregate} & Cờ nhận diện nhóm tổng hợp World Bank & Tránh trộn aggregate với country trong cùng phép tính \\
+        \texttt{map\_eligible} & Cờ cho biết entity có thể đưa lên bản đồ & Chỉ dùng cho bản đồ \\
+        \texttt{region} & Khu vực địa lý hoặc nhãn tổng hợp & Dùng cho phân tích theo khu vực \\
+        \texttt{income\_group} & Nhóm thu nhập & Dùng cho phân tích theo nhóm thu nhập và box plot \\
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Nhóm chỉ số gốc trong dataset phân tích.}
+    \label{tab:indicators}
+    \scriptsize
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{l l l}
+        \toprule
+        \textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Đơn vị} \\
+        \midrule
+        \texttt{co2\_total\_mt} & Tổng phát thải CO\textsubscript{2} & Mt CO\textsubscript{2}eq \\
+        \texttt{co2\_per\_capita} & Phát thải CO\textsubscript{2} bình quân đầu người & tấn CO\textsubscript{2}eq/người \\
+        \texttt{carbon\_intensity\_gdp} & Cường độ carbon theo GDP & kg CO\textsubscript{2}eq / 2021 constant US\$ GDP \\
+        \texttt{renewable\_share} & Tỷ trọng năng lượng tái tạo trong tiêu thụ năng lượng cuối cùng & \% \\
+        \texttt{renewable\_elec} & Tỷ trọng điện tạo ra từ nguồn tái tạo & \% \\
+        \texttt{energy\_per\_capita} & Mức tiêu thụ năng lượng bình quân đầu người & kg dầu quy đổi/người \\
+        \texttt{gdp\_per\_capita} & GDP bình quân đầu người & USD hiện hành \\
+        \texttt{gdp\_growth} & Tăng trưởng GDP hằng năm & \% \\
+        \texttt{population} & Dân số & người \\
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Nhóm biến phái sinh trong dataset phân tích.}
+    \label{tab:derived_vars}
+    \begin{tabularx}{0.95\textwidth}{l L}
+        \toprule
+        \textbf{Biến} & \textbf{Ý nghĩa} \\
+        \midrule
+        \texttt{co2\_pc\_index\_2000} & Chỉ số CO\textsubscript{2} bình quân đầu người với gốc năm 2000. \\
+        \texttt{gdp\_pc\_index\_2000} & Chỉ số GDP bình quân đầu người với gốc năm 2000. \\
+        \texttt{co2\_total\_index\_2000} & Chỉ số tổng phát thải CO\textsubscript{2} với gốc năm 2000. \\
+        \texttt{co2\_share\_world} & Tỷ trọng phát thải CO\textsubscript{2} của entity so với thế giới cùng năm. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\FloatBarrier

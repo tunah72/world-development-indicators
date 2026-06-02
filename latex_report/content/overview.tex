@@ -3,42 +3,32 @@
 %================================================
 \section{Tổng quan bài toán}
 
-\subsection{Bối cảnh và lý do chọn đề tài}
+\subsection{Bối cảnh dữ liệu và phạm vi}
 
-Bộ dữ liệu \textit{World Development Indicators} (WDI) do Ngân hàng Thế giới công bố là tập hợp các chỉ số phát triển kinh tế, xã hội và môi trường ở phạm vi toàn cầu. Phiên bản sử dụng trong đồ án (tải ngày 09/04/2026) gồm 395.276 bản ghi, bao phủ 1.486 chỉ số của 266 mã quốc gia/vùng lãnh thổ trong giai đoạn 1960--2025.
+Bộ dữ liệu \textit{World Development Indicators} (WDI) do Ngân hàng Thế giới công bố là tập hợp các chỉ số phát triển kinh tế, xã hội và môi trường ở phạm vi toàn cầu~\cite{worldbank_wdi}. Phiên bản sử dụng trong đồ án bao phủ nhiều chỉ số phát triển trong giai đoạn dài, cho phép quan sát các thay đổi về phát thải CO\textsubscript{2}, năng lượng, GDP và dân số giữa các quốc gia, khu vực và nhóm thu nhập.
 
-Do quy mô và độ thưa của dữ liệu gốc lớn, việc lựa chọn chủ đề và giai đoạn phân tích được căn cứ trên kết quả khảo sát chất lượng dữ liệu (trình bày chi tiết tại Mục~\ref{subsec:tienxuly}). Hai căn cứ chính: (i) trong các nhóm chủ đề, \textbf{Environment} đạt tỷ lệ chỉ số có độ phủ tốt cao nhất (65/144 chỉ số, tương đương 45\%); và (ii) giai đoạn \textbf{2000--2020} có mật độ dữ liệu hợp lệ cao nhất so với các thập kỷ khác. Trên cơ sở đó, nhóm tập trung phân tích cụm chỉ số phát thải CO\textsubscript{2} và năng lượng thuộc nhóm Environment trong giai đoạn 2000--2020.
+Báo cáo tập trung vào giai đoạn 2000--2020 và các chỉ số liên quan đến CO\textsubscript{2}, năng lượng tái tạo, GDP và dân số. Lý do chọn giai đoạn và chủ đề được căn cứ trên kết quả khảo sát chất lượng dữ liệu, trình bày chi tiết trong Mục~\ref{subsec:tienxuly}.
 
-\subsection{Bài toán phân tích cốt lõi}
+\subsection{Câu hỏi tổng quát}
 
-Đồ án hướng tới trả lời câu hỏi tổng quát:
+\textbf{Câu hỏi tổng quát của báo cáo}
 
-\begin{quote}
-\itshape
-Trong giai đoạn 2000--2020, phát thải CO\textsubscript{2} toàn cầu và cơ cấu sử dụng năng lượng đã thay đổi như thế nào? Sự thay đổi đó phân bổ ra sao giữa các quốc gia, khu vực và nhóm thu nhập? Và mối quan hệ giữa phát thải CO\textsubscript{2} với tăng trưởng kinh tế và chuyển dịch năng lượng được thể hiện như thế nào qua dữ liệu?
-\end{quote}
+Trong giai đoạn 2000--2020, phát thải CO\textsubscript{2}, cường độ carbon và tỷ trọng năng lượng tái tạo thay đổi như thế nào giữa thế giới, khu vực, nhóm thu nhập và các quốc gia; các thay đổi này gợi ra những khác biệt nào về quy mô phát thải, phát thải bình quân đầu người và quan hệ quan sát được với kinh tế?
 
-\subsection{Mục tiêu phân tích của từng thành viên}
+\subsection{Các hướng phân tích}
 
-Câu hỏi tổng được phân rã thành bốn mục tiêu (MT), mỗi mục tiêu do một thành viên đảm nhận và cùng đóng góp vào việc trả lời bài toán chung (Bảng~\ref{tab:muctieu}).
+\subsubsection*{Phân tích Xu hướng và phân bố phát thải CO\textsubscript{2} toàn cầu}
 
-\begin{table}[H]
-    \centering
-    \caption{Bốn mục tiêu phân tích đóng góp vào bài toán chung}
-    \label{tab:muctieu}
-    \begin{tabularx}{\textwidth}{c l L}
-        \toprule
-        \textbf{MT} & \textbf{Thành viên} & \textbf{Phát biểu mục tiêu} \\
-        \midrule
-        MT1 & Dương Tuấn Anh & Tổng phát thải CO\textsubscript{2} toàn cầu thay đổi như thế nào trong 2000--2020, và sự thay đổi đó phân bổ ra sao giữa các khu vực địa lý? \\
-        \addlinespace
-        MT2 & Lê Xuân Trí & CO\textsubscript{2} bình quân đầu người phân bổ như thế nào giữa bốn nhóm thu nhập, và khoảng cách giữa các nhóm thay đổi theo hướng nào? \\
-        \addlinespace
-        MT3 & Lê Đức Phúc & Cường độ carbon thay đổi như thế nào, và tương quan giữa tốc độ tăng GDP với biến động phát thải CO\textsubscript{2} được quan sát ra sao? \\
-        \addlinespace
-        MT4 & Nguyễn Trần Trung Kiên & Tỷ trọng năng lượng tái tạo thay đổi như thế nào, và phân bổ ra sao giữa các khu vực và nhóm thu nhập? \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
+Phần này làm rõ xu hướng tổng phát thải CO\textsubscript{2} toàn cầu trong giai đoạn 2000--2020, sự thay đổi phát thải giữa các khu vực World Bank, sự thay đổi thứ hạng của các quốc gia phát thải lớn và phân bố không gian của phát thải trên bản đồ.
 
-\pagebreak
+\subsubsection*{Phân tích CO\textsubscript{2} bình quân đầu người theo nhóm thu nhập}
+
+Phần này làm rõ sự khác biệt phát thải sau khi chuẩn hóa theo dân số, đặc biệt là khoảng cách giữa các nhóm thu nhập, phân phối CO\textsubscript{2} bình quân đầu người giữa các quốc gia và quan hệ quan sát được giữa GDP bình quân đầu người với CO\textsubscript{2} bình quân đầu người.
+
+\subsubsection*{Phân tích Cường độ carbon và tăng trưởng kinh tế}
+
+Phần này làm rõ mức CO\textsubscript{2} phát sinh trên quy mô GDP, xu hướng thay đổi cường độ carbon theo nhóm thu nhập và khu vực, đồng thời nhận diện các trường hợp GDP bình quân đầu người tăng nhanh trong khi tổng phát thải CO\textsubscript{2} tăng chậm hơn.
+
+\subsubsection*{Phân tích Năng lượng tái tạo}
+
+Phần này làm rõ thay đổi tỷ trọng năng lượng tái tạo trong tiêu thụ năng lượng cuối cùng, so sánh giữa nhóm thu nhập, khu vực và quốc gia; đồng thời quan sát quan hệ giữa mức tiêu thụ năng lượng bình quân đầu người, CO\textsubscript{2} bình quân đầu người và tỷ trọng năng lượng tái tạo.

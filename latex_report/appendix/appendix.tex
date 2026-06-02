@@ -1,5 +1,57 @@
 \section{Phụ lục}
 
-\subsection{Source code và Demo}
-% TODO (TK): Link notebook WDI_EDA.ipynb, file .twbx, video demo (nếu có).
-% TODO (TK): (tuỳ chọn) liệt kê calculated fields trong Tableau (co2_total_pct_change, non_renewable_share...).
+\subsection{Tệp dữ liệu, notebook và workbook}
+
+\begin{table}[H]
+    \centering
+    \caption{Các tệp chính của đồ án.}
+    \label{tab:appendix_files}
+    \begin{tabularx}{\textwidth}{l L}
+        \toprule
+        \textbf{Tệp} & \textbf{Vai trò} \\
+        \midrule
+        \texttt{notebooks/WDI\_EDA.ipynb} & Notebook Python dùng để khám phá dữ liệu, tiền xử lý và tạo dataset Tableau-ready. \\
+        \texttt{data/processed/WDI\_CO2\_Energy\_Economy\_2000\_2020.csv} & Dataset chính dùng trong Tableau, gồm 4.263 dòng và 23 cột. \\
+        \texttt{Dashboard.twbx} & Tableau Packaged Workbook chứa data source, worksheet, dashboard và tương tác. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Calculated fields chính trong Tableau}
+
+\begin{table}[H]
+    \centering
+    \caption{Calculated fields dùng trong dashboard.}
+    \label{tab:calculated_fields}
+    \begin{tabularx}{\textwidth}{l L L}
+        \toprule
+        \textbf{Tên field} & \textbf{Công thức} & \textbf{Mục đích} \\
+        \midrule
+        \texttt{non\_renewable\_share} & \texttt{100 - [renewable\_share]} & Tạo phần không tái tạo trong stacked area chart năng lượng tái tạo. \\
+        \texttt{co2\_total\_pct\_change} & \texttt{([CO2 2020] - [CO2 2000]) / ABS([CO2 2000]) * 100} & So sánh thay đổi CO\textsubscript{2} tổng giữa 2000 và 2020. \\
+        \texttt{hic\_lic\_gap} & \texttt{[CO2 per capita HIC] - [CO2 per capita LIC]} & Đo khoảng cách CO\textsubscript{2}/người giữa High income và Low income. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Quy tắc lọc entity trong Tableau}
+
+\begin{table}[H]
+    \centering
+    \caption{Filter chuẩn theo mục đích phân tích.}
+    \label{tab:tableau_filters}
+    \begin{tabularx}{\textwidth}{L L}
+        \toprule
+        \textbf{Mục đích} & \textbf{Filter} \\
+        \midrule
+        Bản đồ quốc gia & \texttt{map\_eligible = TRUE} \\
+        So sánh quốc gia hoặc scatter country-level & \texttt{entity\_level = "Country"} \\
+        So sánh khu vực World Bank & \texttt{entity\_level = "Region"} \\
+        So sánh nhóm thu nhập & \texttt{entity\_level = "Income Group"} \\
+        Baseline toàn cầu & \texttt{entity\_code = "WLD"} \\
+        OECD & \texttt{entity\_level = "OECD"} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Mã nguồn và Video trình bày}

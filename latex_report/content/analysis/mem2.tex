@@ -1,55 +1,90 @@
 %------------------------------------------------
-% MT2 - Xuân Trí - CO2 Per Capita
+% Phan tich CO2 binh quan dau nguoi
 %------------------------------------------------
-\subsection{MT2 -- CO\textsubscript{2} bình quân đầu người theo nhóm thu nhập (Xuân Trí)}
+\subsection{Phân tích \texorpdfstring{CO\textsubscript{2}}{CO2} bình quân đầu người theo nhóm thu nhập}
 
-\subsubsection*{Mục tiêu \& câu hỏi nghiên cứu}
-% TODO (XT): Phát biểu mục tiêu MT2 - nguồn: plan.md §3 MT2.
-\begin{enumerate}[label=\textbf{CQ\arabic*.}]
-    \item % TODO: CO2/người trung bình 4 nhóm thu nhập 2000 và 2020 là bao nhiêu?
-    \item % TODO: Khoảng cách tuyệt đối (HIC - LIC) thu hẹp hay nới rộng?
-    \item % TODO: GDP/người và CO2/người có tương quan dương trong data không?
+\subsubsection*{Mục tiêu}
+
+Phần này tập trung vào phát thải CO\textsubscript{2} bình quân đầu người. Khác với phần phát thải tổng đo quy mô tuyệt đối, chỉ số bình quân đầu người giúp so sánh mức phát thải đã chuẩn hóa theo dân số giữa các nhóm thu nhập và giữa các quốc gia.
+
+\subsubsection*{Câu hỏi phân tích}
+
+\begin{enumerate}
+    \item CO\textsubscript{2} bình quân đầu người của các nhóm thu nhập thay đổi như thế nào trong 2000--2020?
+    \item Khoảng cách tuyệt đối giữa High income và Low income thu hẹp hay nới rộng trong giai đoạn này?
+    \item GDP/người và CO\textsubscript{2}/người có tương quan quan sát được trong dữ liệu không?
 \end{enumerate}
 
-\subsubsection*{Chỉ số sử dụng}
-% TODO (XT): Bảng indicator - Indicators: co2_per_capita, gdp_per_capita, population.
+\subsubsection*{CO\textsubscript{2}/người theo nhóm thu nhập}
 
-\subsubsection*{Biểu đồ 1: CO\textsubscript{2}/người theo 4 nhóm thu nhập (2000--2020)}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{XuanTri_01_IG.png}
-    \caption{CO\textsubscript{2} bình quân đầu người theo 4 nhóm thu nhập, 2000--2020}\label{fig:mt2_1}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt2/co2pc_by_income.png}
+    \caption{CO\textsubscript{2} bình quân đầu người theo 4 nhóm thu nhập, 2000--2020.}
+    \label{fig:mt2_1}
 \end{figure}
-% TODO (XT) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 2: GDP/người vs CO\textsubscript{2}/người}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{XuanTri_02_Scatter.png}
-    \caption{Scatter -- GDP/người (log) và CO\textsubscript{2}/người}\label{fig:mt2_2}
+Biểu đồ~\ref{fig:mt2_1} có bốn đường tách tầng rõ rệt theo nhóm thu nhập. Đường High income nằm cao nhất trong toàn bộ giai đoạn nhưng dốc xuống về cuối kỳ. Đường Upper middle income đi lên rõ nhất, trong khi Lower middle income tăng nhẹ hơn và Low income gần như nằm sát đáy biểu đồ. Hình dạng này cho thấy khoảng cách giữa High income và các nhóm còn lại vẫn lớn, dù High income có xu hướng giảm.
+
+\subsubsection*{GDP/người và CO\textsubscript{2}/người}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt2/co2pc_gdp_scatter.png}
+    \caption{Scatter plot giữa GDP/người và CO\textsubscript{2}/người ở cấp Country.}
+    \label{fig:mt2_2}
 \end{figure}
-% TODO (XT) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 3: Phân phối CO\textsubscript{2}/người trong từng nhóm}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{XuanTri_03_BoxPlot.png}
-    \caption{Box plot -- phân phối CO\textsubscript{2}/người trong từng nhóm thu nhập}\label{fig:mt2_3}
+Scatter plot ở Biểu đồ~\ref{fig:mt2_2} tạo thành một đám mây điểm nghiêng lên về phía phải, cho thấy quan hệ cùng chiều quan sát được giữa GDP/người và CO\textsubscript{2}/người. Tuy nhiên, các điểm dữ liệu phân tán rộng, đặc biệt ở vùng GDP/người cao, nên quan hệ này không tạo thành một đường tuyến tính chặt. Một số điểm nằm cao hơn phần lớn đám mây, thể hiện các quốc gia có CO\textsubscript{2}/người nổi bật so với nhóm còn lại.
+
+\subsubsection*{Phân phối CO\textsubscript{2}/người trong từng nhóm}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt2/co2pc_income_boxplot.png}
+    \caption{Box plot phân phối CO\textsubscript{2}/người theo nhóm thu nhập ở cấp Country.}
+    \label{fig:mt2_3}
 \end{figure}
-% TODO (XT) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 4: Khoảng cách HIC -- LIC theo năm}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{XuanTri_04_Gap.png}
-    \caption{Bar chart -- khoảng cách CO\textsubscript{2}/người giữa HIC và LIC theo năm}\label{fig:mt2_4}
+Biểu đồ~\ref{fig:mt2_3} cho thấy các box plot không chỉ khác nhau về trung vị mà còn khác nhau về độ phân tán. High income có hộp và whisker nằm cao hơn các nhóm còn lại, đồng thời có nhiều điểm cực trị ở phía trên. Upper middle income nằm ở vùng giữa, còn Low income và Lower middle income có phần lớn quan sát tập trung thấp gần đáy trục. Hình dạng box plot củng cố kết quả từ Biểu đồ đường: phân tầng theo thu nhập tồn tại cả ở xu hướng trung bình lẫn phân phối quốc gia.
+
+\subsubsection*{Khoảng cách High income -- Low income}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt2/co2pc_hic_lic_gap.png}
+    \caption{Khoảng cách CO\textsubscript{2}/người giữa High income và Low income, 2000--2020.}
+    \label{fig:mt2_4}
 \end{figure}
-% TODO (XT) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 5: Bản đồ CO\textsubscript{2}/người}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{XuanTri_05_Map.png}
-    \caption{Choropleth map -- CO\textsubscript{2} bình quân đầu người theo quốc gia}\label{fig:mt2_5}
+Biểu đồ~\ref{fig:mt2_4} cho thấy khoảng cách High income -- Low income có xu hướng thu hẹp về cuối giai đoạn. Dù vậy, cột khoảng cách vẫn duy trì ở mức cao, cho thấy chênh lệch giữa hai nhóm chưa biến mất. Kết quả này phù hợp với Biểu đồ~\ref{fig:mt2_1}, nơi đường High income vẫn nằm cao hơn rõ rệt so với Low income.
+
+\subsubsection*{Bản đồ CO\textsubscript{2}/người}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt2/co2pc_map.png}
+    \caption{Choropleth map CO\textsubscript{2} bình quân đầu người theo quốc gia.}
+    \label{fig:mt2_5}
 \end{figure}
-% TODO (XT) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Trả lời câu hỏi nghiên cứu}
-% TODO (XT): Mỗi CQ 1 đoạn, dẫn số liệu từ Hình~\ref{fig:mt2_1}--\ref{fig:mt2_5}.
+Bản đồ ở Biểu đồ~\ref{fig:mt2_5} cho thấy các vùng màu nóng không chỉ xuất hiện ở những quốc gia có phát thải tổng lớn. Một số quốc gia có diện tích nhỏ hoặc dân số nhỏ vẫn nổi bật trên bản đồ CO\textsubscript{2}/người, trong khi nhiều quốc gia đông dân có màu trung bình hoặc nhạt hơn. Điều này cho thấy góc nhìn bình quân đầu người khác đáng kể so với góc nhìn tổng phát thải.
 
-\pagebreak
+\subsubsection*{Trả lời câu hỏi phân tích}
+
+\textbf{Câu hỏi 1.} Biểu đồ đường cho thấy High income giảm nhưng vẫn đứng cao nhất; Upper middle income tăng rõ nhất; Lower middle income tăng nhẹ; Low income nằm ở mức thấp nhất trong toàn giai đoạn.
+
+\textbf{Câu hỏi 2.} Khoảng cách giữa High income và Low income thu hẹp về cuối giai đoạn, nhưng vẫn còn lớn. Điều này thể hiện đồng thời trên Biểu đồ khoảng cách và Biểu đồ đường theo nhóm thu nhập.
+
+\textbf{Câu hỏi 3.} Scatter plot cho thấy quan hệ cùng chiều quan sát được giữa GDP/người và CO\textsubscript{2}/người, nhưng đám điểm phân tán rộng nên không thể xem đây là một quan hệ tuyến tính chặt hoặc kết luận nhân quả.
+
+\subsubsection*{Nhận xét}
+
+Chuẩn hóa theo dân số làm lộ rõ khác biệt phát thải giữa nhóm thu nhập. Nhóm High income giảm nhưng vẫn có mức CO\textsubscript{2}/người cao hơn nhiều so với Low income. Nhóm Upper middle income là nhóm tăng nổi bật, bổ sung điểm khác biệt quan trọng so với góc nhìn tổng phát thải.
+
+\FloatBarrier

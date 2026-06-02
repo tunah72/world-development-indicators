@@ -1,58 +1,90 @@
 %------------------------------------------------
-% MT4 - Trung Kiên - Renewable Energy
-% NGUỒN SẴN: docs/report_MT4_draft.md (gần như hoàn chỉnh - chỉ cần convert LaTeX + chèn ảnh)
+% Phan tich nang luong tai tao
 %------------------------------------------------
-\subsection{MT4 -- Chuyển dịch cơ cấu năng lượng tái tạo (Trung Kiên)}
+\subsection{Phân tích Năng lượng tái tạo}
 
-\subsubsection*{Mục tiêu \& câu hỏi nghiên cứu}
-% TODO (TK): Phát biểu mục tiêu MT4 - nguồn: report_MT4_draft.md §1.
-\begin{enumerate}[label=\textbf{CQ\arabic*.}]
-    \item % TODO: renewable_share tăng/giảm bao nhiêu điểm % mỗi nhóm thu nhập 2000-2020?
-    \item % TODO: energy_per_capita tăng có đi kèm tăng tỷ trọng renewable không?
-    \item % TODO: Khu vực nào tốc độ tăng renewable share cao nhất / thấp nhất?
+\subsubsection*{Mục tiêu}
+
+Phần này phân tích tỷ trọng năng lượng tái tạo trong tổng tiêu thụ năng lượng cuối cùng, đồng thời so sánh chỉ số này với tiêu thụ năng lượng bình quân đầu người, CO\textsubscript{2}/người và GDP/người. Trọng tâm là mô tả sự thay đổi quan sát được giữa các nhóm thu nhập, khu vực và quốc gia trong giai đoạn 2000--2020.
+
+\subsubsection*{Câu hỏi phân tích}
+
+\begin{enumerate}
+    \item Tỷ trọng năng lượng tái tạo tăng hoặc giảm như thế nào ở mỗi nhóm thu nhập từ năm 2000 đến 2020?
+    \item Tiêu thụ năng lượng bình quân đầu người cao có đi kèm với tỷ trọng năng lượng tái tạo cao hơn không?
+    \item Khu vực nào có mức thay đổi tỷ trọng năng lượng tái tạo nổi bật nhất?
 \end{enumerate}
 
-\subsubsection*{Chỉ số sử dụng}
-% TODO (TK): Bảng indicator - report_MT4_draft.md §2.
-% renewable_share, renewable_elec, energy_per_capita + calculated non_renewable_share.
+\subsubsection*{Tỷ trọng năng lượng tái tạo theo nhóm thu nhập}
 
-\subsubsection*{Biểu đồ 1: Tỷ lệ năng lượng tái tạo theo nhóm thu nhập (2000--2020)}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{TrungKien_01_Trend.png}
-    \caption{Tỷ lệ năng lượng tái tạo (\%) theo nhóm thu nhập, 2000--2020}\label{fig:mt4_1}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt4/renewable_by_income.png}
+    \caption{Tỷ lệ năng lượng tái tạo theo nhóm thu nhập, 2000--2020.}
+    \label{fig:mt4_1}
 \end{figure}
-% TODO (TK) Nhận xét 3 cấp - nguồn: report_MT4_draft.md §3.1.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 2: Cơ cấu tái tạo vs không tái tạo theo khu vực}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{TrungKien_02_StackedArea.png}
-    \caption{Area stacked -- cơ cấu năng lượng tái tạo vs không tái tạo theo khu vực}\label{fig:mt4_2}
+Biểu đồ~\ref{fig:mt4_1} có bốn đường phân tầng rõ theo nhóm thu nhập. Low income nằm cao nhất trong toàn giai đoạn và có xu hướng đi lên. High income nằm thấp hơn nhưng tăng đều về cuối kỳ. Hai đường của nhóm thu nhập trung bình đi xuống, cho thấy xu hướng năng lượng tái tạo không đồng nhất giữa các nhóm thu nhập.
+
+\subsubsection*{Cơ cấu tái tạo và không tái tạo theo khu vực}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt4/renewable_by_region.png}
+    \caption{Cơ cấu năng lượng tái tạo và không tái tạo theo khu vực, 2000 và 2020.}
+    \label{fig:mt4_2}
 \end{figure}
-% TODO (TK) Nhận xét 3 cấp - report_MT4_draft.md §3.2.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 3: Tiêu thụ năng lượng/người vs tỷ lệ tái tạo}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{TrungKien_03_Scatter.png}
-    \caption{Scatter -- tiêu thụ năng lượng/người và tỷ lệ năng lượng tái tạo}\label{fig:mt4_3}
+Biểu đồ~\ref{fig:mt4_2} cho thấy cơ cấu tái tạo và không tái tạo khác nhau lớn giữa các khu vực. Sub-Saharan Africa có phần diện tích tái tạo lớn nhất ở cả hai mốc. Latin America \& Caribbean, Europe \& Central Asia và North America có phần tái tạo mở rộng về cuối kỳ. Ngược lại, South Asia và East Asia \& Pacific có phần tái tạo thu hẹp.
+
+\subsubsection*{Tiêu thụ năng lượng/người và tỷ trọng tái tạo}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt4/renewable_energy_scatter.png}
+    \caption{Scatter plot giữa tiêu thụ năng lượng/người và tỷ lệ năng lượng tái tạo ở cấp Country.}
+    \label{fig:mt4_3}
 \end{figure}
-% TODO (TK) Nhận xét 3 cấp - report_MT4_draft.md §3.3.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 4: Top 10 \& Bottom 10 quốc gia thay đổi tỷ lệ tái tạo}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{TrungKien_04_TopBottom.png}
-    \caption{Bar -- Top 10 và Bottom 10 quốc gia về thay đổi tỷ lệ tái tạo 2020 vs 2000}\label{fig:mt4_4}
+Biểu đồ~\ref{fig:mt4_3} tạo thành một đám mây điểm nghiêng xuống: các điểm có tiêu thụ năng lượng/người rất cao phần lớn nằm ở vùng tỷ trọng tái tạo thấp. Tuy nhiên, đám điểm không nằm trên một đường thẳng chặt, cho thấy quan hệ giữa hai chỉ số này phân tán. Điểm ngoại lệ nổi bật là Iceland, nằm xa phần lớn đám mây điểm ở vùng tiêu thụ năng lượng/người cao nhưng tỷ trọng năng lượng tái tạo cũng cao.
+
+\subsubsection*{Top 10 và Bottom 10 quốc gia theo thay đổi tỷ trọng tái tạo}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt4/renewable_top_bottom10.png}
+    \caption{Top 10 và Bottom 10 quốc gia theo thay đổi tỷ lệ năng lượng tái tạo, 2000--2020.}
+    \label{fig:mt4_4}
 \end{figure}
-% TODO (TK) Nhận xét 3 cấp - report_MT4_draft.md §3.4.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 5: Renewable $\times$ CO\textsubscript{2}/người $\times$ GDP/người}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{TrungKien_05_Bubble.png}
-    \caption{Bubble chart -- tỷ lệ tái tạo, CO\textsubscript{2}/người và GDP/người (kích thước bong bóng)}\label{fig:mt4_5}
+Biểu đồ~\ref{fig:mt4_4} cho thấy mức thay đổi giữa các quốc gia phân tán rộng. Nhóm tăng mạnh nằm ở một phía của Biểu đồ, với các quốc gia như Denmark, Uruguay, Iceland và Estonia. Ở chiều ngược lại, nhóm giảm mạnh gồm Equatorial Guinea, Viet Nam, Bangladesh, Ghana, Lao PDR và Cambodia. Các thanh hai phía cho thấy thay đổi tỷ trọng năng lượng tái tạo không cùng chiều giữa các quốc gia.
+
+\subsubsection*{Tái tạo, CO\textsubscript{2}/người và GDP/người}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt4/renewable_co2_gdp_bubble.png}
+    \caption{Bubble chart giữa tỷ lệ năng lượng tái tạo, CO\textsubscript{2}/người và GDP/người ở cấp Country.}
+    \label{fig:mt4_5}
 \end{figure}
-% TODO (TK) Nhận xét 3 cấp - report_MT4_draft.md §3.5.
-% LƯU Ý: chú thích coverage energy_per_capita (174/190 quốc gia).
+\FloatBarrier
 
-\subsubsection*{Trả lời câu hỏi nghiên cứu}
-% TODO (TK): Mỗi CQ 1 đoạn, dẫn số liệu - report_MT4_draft.md §4 (đã có sẵn).
+Bubble chart ở Biểu đồ~\ref{fig:mt4_5} kết hợp ba biến: trục X là tỷ trọng năng lượng tái tạo, trục Y là CO\textsubscript{2}/người, và kích thước bong bóng là GDP/người. Nhiều bong bóng lớn nằm ở phía trái của Biểu đồ, tức GDP/người cao nhưng tỷ trọng tái tạo thấp. Iceland nằm về phía phải của Biểu đồ và tách khỏi phần lớn các điểm còn lại, cho thấy các biến không nằm trên một quan hệ đơn giản duy nhất.
 
-\pagebreak
+\subsubsection*{Trả lời câu hỏi phân tích}
+
+\textbf{Câu hỏi 1.} Biểu đồ đường cho thấy Low income và High income tăng tỷ trọng năng lượng tái tạo, trong khi hai nhóm thu nhập trung bình giảm. Như vậy, xu hướng giữa các nhóm thu nhập không đồng nhất.
+
+\textbf{Câu hỏi 2.} Scatter plot không cho thấy tiêu thụ năng lượng/người cao luôn đi kèm tỷ trọng tái tạo cao. Phần lớn điểm tiêu thụ năng lượng/người cao nằm ở vùng tỷ trọng tái tạo thấp, nhưng vẫn có ngoại lệ quan sát được.
+
+\textbf{Câu hỏi 3.} Biểu đồ cơ cấu theo khu vực cho thấy Europe \& Central Asia, Latin America \& Caribbean và North America mở rộng phần tái tạo, trong khi South Asia và East Asia \& Pacific thu hẹp phần tái tạo.
+
+\subsubsection*{Nhận xét}
+
+Tỷ trọng năng lượng tái tạo không tăng đồng đều giữa các nhóm thu nhập và khu vực. Nhóm Low income có tỷ trọng tái tạo cao, trong khi High income tăng từ mức thấp hơn. Theo chú thích trên Biểu đồ, tỷ trọng này phản ánh cơ cấu tiêu thụ năng lượng chứ không phải sản lượng tái tạo tuyệt đối, nên tỷ trọng cao ở Low income không hàm ý quy mô hay hạ tầng tái tạo lớn hơn. Tiêu thụ năng lượng bình quân đầu người không cho thấy quan hệ tuyến tính đơn giản với tỷ trọng tái tạo; scatter plot và bubble chart cho thấy các điểm dữ liệu phân tán rộng và có ngoại lệ rõ.
+
+\FloatBarrier

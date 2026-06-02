@@ -1,56 +1,90 @@
 %------------------------------------------------
-% MT3 - Đức Phúc - Carbon Intensity
+% Phan tich cuong do carbon va tang truong kinh te
 %------------------------------------------------
-\subsection{MT3 -- Cường độ carbon \& tăng trưởng kinh tế (Đức Phúc)}
+\subsection{Phân tích Cường độ carbon và tăng trưởng kinh tế}
 
-\subsubsection*{Mục tiêu \& câu hỏi nghiên cứu}
-% TODO (ĐP): Phát biểu mục tiêu MT3 - nguồn: plan.md §3 MT3.
-\begin{enumerate}[label=\textbf{CQ\arabic*.}]
-    \item % TODO: Cường độ carbon các nhóm thu nhập thay đổi thế nào 2000-2020?
-    \item % TODO: Nhóm quốc gia nào vừa GDP tăng vừa CO2 tổng giảm (decoupling)?
-    \item % TODO: Tốc độ thay đổi cường độ carbon có khác nhau giữa các khu vực?
+\subsubsection*{Mục tiêu}
+
+Phần này phân tích cường độ carbon, tức lượng CO\textsubscript{2}eq phát thải trên một đơn vị GDP theo chỉ số WDI. Mục tiêu là xem cường độ carbon thay đổi thế nào theo nhóm thu nhập và khu vực, đồng thời nhận diện nhóm quốc gia có GDP/người tăng nhanh trong khi tổng CO\textsubscript{2} tăng chậm hơn trong giai đoạn 2000--2020.
+
+\subsubsection*{Câu hỏi phân tích}
+
+\begin{enumerate}
+    \item Cường độ carbon của các nhóm thu nhập thay đổi như thế nào trong 2000--2020?
+    \item Có nhóm quốc gia nào GDP/người tăng nhanh trong khi tổng CO\textsubscript{2} tăng chậm hoặc giảm trong giai đoạn này?
+    \item Tốc độ thay đổi cường độ carbon có khác nhau giữa các khu vực địa lý không?
 \end{enumerate}
 
-\subsubsection*{Chỉ số sử dụng}
-% TODO (ĐP): Bảng indicator - carbon_intensity_gdp, gdp_growth, gdp_pc_index_2000,
-% co2_total_index_2000 + calculated field co2_total_pct_change.
+\subsubsection*{Cường độ carbon theo nhóm thu nhập}
 
-\subsubsection*{Biểu đồ 1: Cường độ carbon theo nhóm thu nhập (2000--2020)}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{DucPhuc_01_Trend.png}
-    \caption{Cường độ carbon (kg CO\textsubscript{2}e/USD) theo nhóm thu nhập, 2000--2020}\label{fig:mt3_1}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt3/intensity_by_income.png}
+    \caption{Cường độ carbon theo nhóm thu nhập, 2000--2020.}
+    \label{fig:mt3_1}
 \end{figure}
-% TODO (ĐP) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 2: \% thay đổi GDP/người vs \% thay đổi CO\textsubscript{2} tổng}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{DucPhuc_02_Scatter.png}
-    \caption{Scatter -- \% thay đổi GDP/người và \% thay đổi CO\textsubscript{2} tổng 2000$\rightarrow$2020}\label{fig:mt3_2}
+Biểu đồ~\ref{fig:mt3_1} gồm bốn đường đều có xu hướng đi xuống, cho thấy cường độ carbon giảm ở cả bốn nhóm thu nhập. High income có đường giảm rõ nhất và nằm thấp hơn về cuối giai đoạn. Upper middle income và Lower middle income nằm ở vùng cao hơn trong phần lớn giai đoạn, dù cũng có xu hướng giảm. Low income giảm nhẹ hơn và nằm ở vùng thấp hơn hai nhóm thu nhập trung bình.
+
+\subsubsection*{Thay đổi GDP/người và CO\textsubscript{2} tổng}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt3/intensity_gdp_co2_scatter.png}
+    \caption{Scatter plot thay đổi GDP/người và thay đổi CO\textsubscript{2} tổng ở cấp Country, 2000--2020.}
+    \label{fig:mt3_2}
 \end{figure}
-% TODO (ĐP) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 3: Heatmap cường độ carbon (quốc gia $\times$ năm)}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{DucPhuc_03_Heatmap.png}
-    \caption{Heatmap -- cường độ carbon theo quốc gia và năm}\label{fig:mt3_3}
+Biểu đồ~\ref{fig:mt3_2} dùng đường trung vị chia các quốc gia thành bốn vùng theo mức thay đổi GDP/người và CO\textsubscript{2} tổng. Phần lớn quốc gia nằm ở phía tổng CO\textsubscript{2} tăng; cụm đáng chú ý là nhóm có GDP/người tăng nhanh trong khi tổng CO\textsubscript{2} chỉ tăng dưới mức trung vị, thể hiện decoupling tương đối quan sát được trên Biểu đồ. Chỉ một số ít điểm nằm bên trái mốc 0, tương ứng các quốc gia có tổng CO\textsubscript{2} giảm tuyệt đối. Báo cáo chỉ ghi nhận vị trí của các điểm trên Biểu đồ và không kết luận nguyên nhân.
+
+\subsubsection*{Heatmap cường độ carbon}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt3/intensity_heatmap.png}
+    \caption{Heatmap cường độ carbon theo quốc gia và năm.}
+    \label{fig:mt3_3}
 \end{figure}
-% TODO (ĐP) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 4: \% thay đổi cường độ carbon theo khu vực}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{DucPhuc_04_RegionDelta.png}
-    \caption{Bar chart -- \% thay đổi cường độ carbon theo khu vực, 2000$\rightarrow$2020}\label{fig:mt3_4}
+Heatmap ở Biểu đồ~\ref{fig:mt3_3} cho phép quan sát sự khác biệt giữa các quốc gia theo thời gian qua các dải màu. Các vùng màu đậm kéo dài theo hàng cho thấy một số quốc gia duy trì cường độ carbon cao trong nhiều năm liên tiếp, trong khi các vùng nhạt thể hiện nhóm quốc gia có cường độ carbon thấp hơn. Sự chuyển dần từ mảng màu đậm sang màu nhạt ở một số hàng cho thấy cường độ carbon giảm theo thời gian ở cấp quốc gia.
+
+\subsubsection*{Thay đổi cường độ carbon theo khu vực}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt3/intensity_by_region.png}
+    \caption{Tỷ lệ thay đổi cường độ carbon theo khu vực, 2000--2020.}
+    \label{fig:mt3_4}
 \end{figure}
-% TODO (ĐP) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 5: Chỉ số CO\textsubscript{2} vs GDP (gốc 2000 = 100)}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{DucPhuc_05_DualAxis.png}
-    \caption{Dual-axis -- chỉ số CO\textsubscript{2} tổng và GDP/người (base 2000 = 100)}\label{fig:mt3_5}
+Biểu đồ~\ref{fig:mt3_4} cho thấy tốc độ thay đổi cường độ carbon khác nhau giữa các khu vực. North America có thanh giảm nổi bật nhất. Europe \& Central Asia và Sub-Saharan Africa cũng nằm trong nhóm giảm rõ. Middle East, North Africa, Afghanistan \& Pakistan là khu vực khác biệt vì thanh của khu vực này không đi theo hướng giảm như phần lớn các khu vực còn lại.
+
+\subsubsection*{Chỉ số CO\textsubscript{2} và GDP}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt3/intensity_dualaxis_eap.png}
+    \caption{Dual-axis chart giữa chỉ số CO\textsubscript{2} tổng và GDP/người của khu vực East Asia \& Pacific, kỳ gốc 2000 = 100.}
+    \label{fig:mt3_5}
 \end{figure}
-% TODO (ĐP) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Trả lời câu hỏi nghiên cứu}
-% TODO (ĐP): Mỗi CQ 1 đoạn, dẫn số liệu từ Hình~\ref{fig:mt3_1}--\ref{fig:mt3_5}.
+Biểu đồ~\ref{fig:mt3_5} so sánh trực tiếp hai chuỗi chỉ số của khu vực East Asia \& Pacific trên cùng kỳ gốc 2000. Khi đường GDP/người nằm trên hoặc tăng nhanh hơn đường CO\textsubscript{2} tổng, khoảng cách giữa hai đường biểu thị quá trình giảm cường độ phát thải trên một đơn vị kinh tế. Biểu đồ cũng cho thấy cần đọc đồng thời hai đường: tăng GDP/người và giảm cường độ carbon không nhất thiết làm đường CO\textsubscript{2} tổng đi xuống trong mọi phạm vi quan sát.
 
-\pagebreak
+\subsubsection*{Trả lời câu hỏi phân tích}
+
+\textbf{Câu hỏi 1.} Cường độ carbon giảm ở cả bốn nhóm thu nhập. High income giảm rõ nhất; Upper middle income và Lower middle income vẫn nằm ở vùng cao hơn trong phần lớn giai đoạn; Low income giảm nhẹ hơn.
+
+\textbf{Câu hỏi 2.} Scatter plot cho thấy một cụm quốc gia có GDP/người tăng nhanh trong khi tổng CO\textsubscript{2} chỉ tăng dưới mức trung vị, tức decoupling tương đối; chỉ một số ít quốc gia có tổng CO\textsubscript{2} giảm tuyệt đối. Đây là các vị trí quan sát được trên Biểu đồ, không hàm ý nguyên nhân.
+
+\textbf{Câu hỏi 3.} Tốc độ thay đổi cường độ carbon khác nhau rõ giữa các khu vực. North America giảm nổi bật, trong khi Middle East, North Africa, Afghanistan \& Pakistan không đi theo hướng giảm giống đa số khu vực còn lại.
+
+\subsubsection*{Nhận xét}
+
+Cường độ carbon giảm ở nhiều nhóm thu nhập và khu vực, nhưng tốc độ giảm không đồng đều. Sự giảm cường độ carbon không tự động đồng nghĩa tổng phát thải giảm, vì các Biểu đồ cho thấy CO\textsubscript{2} tổng, GDP/người và cường độ carbon có thể chuyển động khác hướng. Scatter plot cho thấy tồn tại nhóm quốc gia có GDP bình quân đầu người tăng nhanh trong khi tổng CO\textsubscript{2} tăng chậm hơn, và chỉ một số ít quốc gia giảm tổng CO\textsubscript{2} tuyệt đối.
+
+\FloatBarrier

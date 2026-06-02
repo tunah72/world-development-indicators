@@ -4,9 +4,24 @@
 
 % Disable indentation on new paragraphs
 \setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
 
-% Line spacing 1.5
-\renewcommand{\baselinestretch}{1.5}
+% Compact report spacing
+\setstretch{1.15}
+\raggedbottom
+
+% Reduce float/list whitespace while keeping figures readable.
+\setlist{topsep=2pt, itemsep=1pt, parsep=0pt, partopsep=0pt}
+\captionsetup{font=small, skip=4pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
 
 % Using bibtex
 %\usepackage{biblatex}
@@ -58,7 +73,7 @@
 \input{content/overview.tex}        % §2 Tổng quan bài toán
 \input{content/data_pipeline.tex}   % §3 Quy trình dữ liệu
 \input{content/analysis/analysis.tex} % §4 Phân tích & Trực quan hóa (mem1-4 + dashboard)
-\input{content/dicussion.tex}       % §5 Tổng kết & Thảo luận
+\input{content/dicussion.tex}       % §5 Tổng kết
 
 % ============ THAM KHẢO & PHỤ LỤC ============
 \input{ref/ref.tex}

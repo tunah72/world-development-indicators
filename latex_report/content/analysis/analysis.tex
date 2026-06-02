@@ -1,26 +1,61 @@
 %================================================
-% 4. PHÂN TÍCH & TRỰC QUAN HÓA
+% 4. PHAN TICH & TRUC QUAN HOA
 %================================================
 \section{Phân tích và Trực quan hóa}
 
-% Mỗi thành viên viết mục của mình theo cấu trúc chuẩn (xem report_plan.md §4):
-% phát biểu + 3 CQ -> bảng chỉ số -> 5 biểu đồ (figure + nhận xét 3 cấp) -> trả lời 3 CQ.
-\input{content/analysis/mem1.tex} % MT1 - Tuấn Anh
-\input{content/analysis/mem2.tex} % MT2 - Xuân Trí
-\input{content/analysis/mem3.tex} % MT3 - Đức Phúc
-\input{content/analysis/mem4.tex} % MT4 - Trung Kiên
+Phần này trình bày bốn nhóm phân tích trực quan, tương ứng với bốn góc nhìn bổ sung cho nhau: tổng phát thải CO\textsubscript{2}, CO\textsubscript{2} bình quân đầu người, cường độ carbon và năng lượng tái tạo. Mỗi nhóm phân tích gồm mục tiêu, câu hỏi phân tích, các Biểu đồ Tableau, phần trả lời câu hỏi và phần nhận xét rút ra trực tiếp từ Biểu đồ hoặc Dashboard.
 
-%------------------------------------------------
-% Dashboard tổng quan
-%------------------------------------------------
-\subsection{Dashboard Tương tác Tổng hợp}
-% TODO (TK): Ảnh dashboard Overview + mô tả filter/action/navigation liên kết 4 MT - nguồn: refact_plan.md, plan.md §5.2.
-\begin{figure}[H]
+\input{content/analysis/mem1.tex}
+\input{content/analysis/mem2.tex}
+\input{content/analysis/mem3.tex}
+\input{content/analysis/mem4.tex}
+
+\subsection{Dashboard tương tác tổng hợp}
+
+Bên cạnh các worksheet riêng lẻ, báo cáo sử dụng một Dashboard tổng hợp và bốn Dashboard con tương ứng với bốn hướng phân tích. Dashboard tổng hợp cung cấp một điểm bắt đầu để quan sát nhanh các chỉ số tổng quan, sau đó điều hướng sang từng nhóm phân tích chi tiết.
+
+\begin{figure}[!htbp]
     \centering
-    % \includegraphics[width=0.95\textwidth]{Dash_Overview.png}
-    \caption{Dashboard Overview -- tổng hợp 4 KPI, biểu đồ chính và điều hướng}
+    \includegraphics[width=0.88\textwidth]{dashboard/Overview.png}
+    \caption{Dashboard Overview tổng hợp các chỉ số chính, xu hướng CO\textsubscript{2} toàn cầu và bản đồ CO\textsubscript{2}/người.}
     \label{fig:dash_overview}
 \end{figure}
-% TODO (TK): Mô tả tương tác: filter Year/Region/Income Group; action highlight; nút điều hướng sang 4 dashboard con.
+\FloatBarrier
 
-\pagebreak
+Dashboard tổng hợp (Biểu đồ~\ref{fig:dash_overview}) trình bày bốn thẻ chỉ số chính cho mốc năm được chọn: tổng CO\textsubscript{2} toàn cầu, CO\textsubscript{2}/người toàn cầu, cường độ carbon toàn cầu và tỷ trọng năng lượng tái tạo toàn cầu. Bốn chỉ số này liên kết trực tiếp với bốn hướng phân tích. Dashboard cũng có bộ lọc năm, khu vực và nhóm thu nhập để hỗ trợ quan sát dữ liệu theo các phạm vi khác nhau.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{dashboard/CO2_Emissions.png}
+    \caption{Dashboard phát thải CO\textsubscript{2} tổng thể.}
+    \label{fig:dash_mt1}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{dashboard/CO2_Per_Capita.png}
+    \caption{Dashboard CO\textsubscript{2} bình quân đầu người theo nhóm thu nhập.}
+    \label{fig:dash_mt2}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{dashboard/Carbon_Intensity.png}
+    \caption{Dashboard cường độ carbon và tăng trưởng kinh tế.}
+    \label{fig:dash_mt3}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{dashboard/Renewable_Energy.png}
+    \caption{Dashboard chuyển dịch năng lượng tái tạo.}
+    \label{fig:dash_mt4}
+\end{figure}
+\FloatBarrier
+
+Các Dashboard con được thiết kế theo cùng một logic: biểu đồ xu hướng ở phần trên, biểu đồ trọng tâm ở giữa, và các biểu đồ bổ trợ ở phần dưới. Bộ lọc năm, khu vực, nhóm thu nhập và các hành động highlight/filter giúp người đọc quan sát cùng một câu hỏi phân tích từ nhiều mức chi tiết.
+
+\FloatBarrier

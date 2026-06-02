@@ -1,0 +1,25 @@
+# LaTeX build artifacts (do not track compiled intermediates)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.fmt
+*.fot
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+
+# Editor/backup leftovers
+*~
+.~*
+
+# Note: main.pdf (the compiled report deliverable) is intentionally tracked.

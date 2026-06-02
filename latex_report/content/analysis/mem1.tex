@@ -1,56 +1,90 @@
 %------------------------------------------------
-% MT1 - Tuấn Anh - CO2 Emissions
+% Phan tich xu huong va phan bo phat thai CO2
 %------------------------------------------------
-\subsection{MT1 -- Xu hướng \& phân bố phát thải CO\textsubscript{2} tổng thể (Tuấn Anh)}
+\subsection{Phân tích Xu hướng và phân bố phát thải \texorpdfstring{CO\textsubscript{2}}{CO2} toàn cầu}
 
-\subsubsection*{Mục tiêu \& câu hỏi nghiên cứu}
-% TODO (TA): Phát biểu mục tiêu MT1 - nguồn: plan.md §3 MT1.
-\begin{enumerate}[label=\textbf{CQ\arabic*.}]
-    \item % TODO: Tổng CO2 toàn cầu (Mt) xu hướng tăng/giảm/ổn định 2000-2020?
-    \item % TODO: Khu vực nào phát thải tăng mạnh nhất / giảm / ổn định?
-    \item % TODO: Top 10 quốc gia phát thải 2000 vs 2020 - thứ hạng thay đổi thế nào?
+\subsubsection*{Mục tiêu}
+
+Phần này phân tích sự thay đổi của tổng phát thải CO\textsubscript{2} trong giai đoạn 2000--2020, đồng thời so sánh phân bố phát thải giữa các khu vực World Bank và các quốc gia có phát thải lớn.
+
+\subsubsection*{Câu hỏi phân tích}
+
+\begin{enumerate}
+    \item Tổng CO\textsubscript{2} toàn cầu có xu hướng tăng, giảm hay ổn định trong 2000--2020?
+    \item Khu vực nào có phát thải tăng mạnh nhất, khu vực nào giảm hoặc ổn định?
+    \item Top 10 quốc gia phát thải nhiều nhất năm 2000 và 2020 thay đổi thứ hạng như thế nào?
 \end{enumerate}
 
-\subsubsection*{Chỉ số sử dụng}
-% TODO (TA): Bảng indicator (tên | mã WDI | đơn vị | % missing) - nguồn: columns.md, plan.md.
-% Indicators: co2_total_mt, co2_per_capita, co2_share_world, population.
+\subsubsection*{Tổng CO\textsubscript{2} toàn cầu}
 
-\subsubsection*{Biểu đồ 1: Tổng CO\textsubscript{2} toàn cầu (2000--2020)}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{TuanAnh_01_Trend.png}
-    \caption{Tổng phát thải CO\textsubscript{2} toàn cầu (WLD) giai đoạn 2000--2020}\label{fig:mt1_1}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt1/co2_total_trend.png}
+    \caption{Tổng phát thải CO\textsubscript{2} toàn cầu, 2000--2020.}
+    \label{fig:mt1_1}
 \end{figure}
-% TODO (TA) Nhận xét 3 cấp: (1) xu hướng tổng thể + số liệu; (2) phân bổ; (3) điểm đặc biệt.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 2: Top 10 quốc gia phát thải (2000 vs 2020)}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{TuanAnh_02_Top10.png}
-    \caption{Top 10 quốc gia phát thải CO\textsubscript{2} nhiều nhất -- so sánh 2000 và 2020}\label{fig:mt1_2}
+Biểu đồ~\ref{fig:mt1_1} có dạng một đường đi lên rõ rệt từ đầu giai đoạn đến gần cuối giai đoạn. Đường xu hướng không tăng hoàn toàn liên tục: có hai đoạn đi xuống ngắn quanh 2008--2009 và 2019--2020. Hai vùng được chú thích trên Biểu đồ tương ứng giai đoạn Khủng hoảng tài chính 2008--2009 và đại dịch COVID-19 năm 2019--2020, giúp làm nổi bật các nhịp gián đoạn này trong xu hướng tăng dài hạn.
+
+\subsubsection*{Top 10 quốc gia phát thải}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt1/co2_top10_country.png}
+    \caption{Top 10 quốc gia phát thải CO\textsubscript{2} nhiều nhất, so sánh 2000 và 2020.}
+    \label{fig:mt1_2}
 \end{figure}
-% TODO (TA) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 3: CO\textsubscript{2} theo khu vực (2000--2020)}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{TuanAnh_03_ByRegion.png}
-    \caption{Tổng CO\textsubscript{2} theo 7 khu vực World Bank, 2000--2020}\label{fig:mt1_3}
+Biểu đồ~\ref{fig:mt1_2} thể hiện sự thay đổi mạnh trong thứ hạng quốc gia phát thải lớn. Trung Quốc chuyển từ vị trí sau Hoa Kỳ ở mốc đầu sang vị trí đứng đầu ở mốc cuối. Hoa Kỳ vẫn nằm trong nhóm phát thải lớn nhưng không còn đứng đầu. Ấn Độ tăng hạng, còn một số quốc gia như Iran, Indonesia và Saudi Arabia xuất hiện trong nhóm top 10 ở mốc 2020.
+
+\subsubsection*{CO\textsubscript{2} theo khu vực}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt1/co2_by_region.png}
+    \caption{Tổng phát thải CO\textsubscript{2} theo 7 khu vực World Bank, 2000--2020.}
+    \label{fig:mt1_3}
 \end{figure}
-% TODO (TA) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 4: Bản đồ phân bố CO\textsubscript{2}}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{TuanAnh_04_Map.png}
-    \caption{Choropleth map -- tổng CO\textsubscript{2} theo quốc gia}\label{fig:mt1_4}
+Theo Biểu đồ~\ref{fig:mt1_3}, East Asia \& Pacific có đường tăng nổi bật nhất và vươn lên rõ rệt so với các khu vực còn lại. South Asia cũng đi lên trong toàn kỳ nhưng nằm ở mức thấp hơn. Ngược lại, North America và Europe \& Central Asia có xu hướng giảm hoặc đi xuống về cuối giai đoạn. Các khu vực còn lại biến động nhẹ hơn, tạo thành nhóm trung gian trên Biểu đồ.
+
+\subsubsection*{Bản đồ phân bố CO\textsubscript{2}}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt1/co2_total_map.png}
+    \caption{Choropleth map tổng phát thải CO\textsubscript{2} theo quốc gia.}
+    \label{fig:mt1_4}
 \end{figure}
-% TODO (TA) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Biểu đồ 5: Thay đổi tỷ trọng phát thải theo khu vực}
-\begin{figure}[H]\centering
-    % \includegraphics[width=0.9\textwidth]{TuanAnh_05_Slope.png}
-    \caption{Slope chart -- thay đổi tỷ trọng phát thải theo khu vực 2000$\rightarrow$2020}\label{fig:mt1_5}
+Bản đồ ở Biểu đồ~\ref{fig:mt1_4} bổ sung góc nhìn không gian cho kết quả top quốc gia. Các mảng màu đậm nổi bật ở Đông Á, Bắc Mỹ, Nam Á và một phần châu Âu, phù hợp với nhóm quốc gia phát thải lớn trong Biểu đồ~\ref{fig:mt1_2}. Biểu đồ cũng cho thấy phát thải tổng không phân bố đều trên bản đồ thế giới: nhiều quốc gia ở châu Phi và Mỹ Latin có màu nhạt hơn, trong khi một số trung tâm phát thải lớn tạo thành các điểm nhấn màu đậm rõ rệt.
+
+\subsubsection*{Thay đổi tỷ trọng phát thải theo khu vực}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mt1/co2_region_share_slope.png}
+    \caption{Slope chart thay đổi tỷ trọng phát thải CO\textsubscript{2} theo khu vực, 2000--2020.}
+    \label{fig:mt1_5}
 \end{figure}
-% TODO (TA) Nhận xét 3 cấp.
+\FloatBarrier
 
-\subsubsection*{Trả lời câu hỏi nghiên cứu}
-% TODO (TA): Mỗi CQ 1 đoạn, dẫn số liệu cụ thể từ Hình~\ref{fig:mt1_1}--\ref{fig:mt1_5}.
+Biểu đồ~\ref{fig:mt1_5} cho thấy thay đổi tỷ trọng phát thải rõ hơn so với giá trị tuyệt đối. East Asia \& Pacific là khu vực có đường slope đi lên mạnh nhất. North America và Europe \& Central Asia có đường slope đi xuống rõ, cho thấy tỷ trọng của hai khu vực này giảm ở mốc cuối. South Asia tăng nhưng độ dốc nhỏ hơn East Asia \& Pacific.
 
-\pagebreak
+\subsubsection*{Trả lời câu hỏi phân tích}
+
+\textbf{Câu hỏi 1.} Tổng phát thải CO\textsubscript{2} toàn cầu tăng trong giai đoạn 2000--2020. Biểu đồ đường cho thấy xu hướng tăng dài hạn, kèm hai nhịp giảm ngắn quanh 2008--2009 và 2019--2020.
+
+\textbf{Câu hỏi 2.} East Asia \& Pacific là khu vực tăng nổi bật nhất trên cả biểu đồ đường theo khu vực và biểu đồ slope tỷ trọng. South Asia cũng tăng, trong khi North America và Europe \& Central Asia giảm hoặc mất tỷ trọng so với mốc đầu.
+
+\textbf{Câu hỏi 3.} Top quốc gia phát thải thay đổi rõ giữa hai mốc thời gian. Trung Quốc chuyển lên vị trí đứng đầu, Hoa Kỳ lùi xuống vị trí sau Trung Quốc, Ấn Độ tăng hạng và một số quốc gia mới xuất hiện trong top 10 ở mốc 2020.
+
+\subsubsection*{Nhận xét}
+
+Tổng phát thải toàn cầu có xu hướng tăng nhưng bị gián đoạn bởi một số nhịp giảm ngắn. Cơ cấu phát thải dịch chuyển theo khu vực, nổi bật là sự đi lên của East Asia \& Pacific. Nhìn theo bản đồ và top quốc gia cho thấy phát thải tập trung ở một số trung tâm lớn thay vì phân bố đều trên toàn cầu.
+
+\FloatBarrier
